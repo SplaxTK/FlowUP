@@ -35,7 +35,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['salvar_layout'])) {
     }
 }
 
+$tarefasHoje = flowup_tarefas_hoje($pdo, $userId);
+$metasHoje = flowup_metas_hoje($pdo, $userId);
+
 $blocos = [
+    'resumo' => '
+        <article class="hero-card" data-preferencia-inicio="resumo" data-card-id="resumo">
+            <div class="hero-copy">
+                <p class="small-label">Hoje</p>
+                <h2>Organize sua rotina com mais clareza</h2>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-box">' . $tarefasHoje . ' tarefas</div>
+                <div class="stat-box">' . $metasHoje . ' metas</div>
+            </div>
+        </article>',
     'planejamento' => '
         <article class="card large-card" data-preferencia-inicio="planejamento" data-card-id="planejamento">
             <div class="card-title">Planejamento</div>
@@ -56,16 +70,17 @@ $blocos = [
         </article>'
 ];
 
-$ordemCardsGrid  = $dadosExistentes['cards-grid']  ?? ['planejamento', 'calendario'];
+$ordemCardsGrid  = $dadosExistentes['cards-grid']  ?? ['resumo', 'planejamento', 'calendario'];
 $ordemBottomGrid = $dadosExistentes['bottom-grid'] ?? ['tarefas', 'clima'];
+
+if (!in_array('resumo', array_merge($ordemCardsGrid, $ordemBottomGrid), true)) {
+    array_unshift($ordemCardsGrid, 'resumo');
+}
 
 $faltantes = array_diff(array_keys($blocos), array_merge($ordemCardsGrid, $ordemBottomGrid));
 $ordemBottomGrid = array_merge($ordemBottomGrid, $faltantes);
 
 require_once __DIR__ . '/includes/header.php';
-
-$tarefasHoje = flowup_tarefas_hoje($pdo, $userId);
-$metasHoje = flowup_metas_hoje($pdo, $userId);
 ?>
 
 <body>
@@ -108,17 +123,6 @@ $metasHoje = flowup_metas_hoje($pdo, $userId);
             </button>
 
             <main class="content">
-                <article class="hero-card" data-preferencia-inicio="resumo">
-                    <div>
-                        <p class="small-label">Hoje</p>
-                        <h2>Organize sua rotina com mais clareza</h2>
-                    </div>
-                    <div class="hero-stats">
-                        <div class="stat-box"><?php echo $tarefasHoje; ?> tarefas</div>
-                        <div class="stat-box"><?php echo $metasHoje; ?> metas</div>
-                    </div>
-                </article>
-
                 <section class="cards-grid" id="cardsGrid">
                     <?php foreach ($ordemCardsGrid as $id): ?>
                         <?php if (isset($blocos[$id])) echo $blocos[$id]; ?>

@@ -11,14 +11,16 @@ body:not(.tela-login-body) .content {
 }
 
 body:not(.tela-login-body) .cards-grid {
-    display: grid !important;
-    grid-template-columns: 2fr 1fr !important;
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: flex-start;
     gap: 20px !important;
 }
 
 body:not(.tela-login-body) .bottom-grid {
-    display: grid !important;
-    grid-template-columns: 1.2fr 0.8fr !important;
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: flex-start;
     gap: 20px !important;
 }
 
@@ -57,12 +59,10 @@ body.auth-shell-page .content {
     gap: 20px;
 }
 
-.cards-grid {
-    grid-template-columns: 2fr 1fr;
-}
-
-.bottom-grid {
-    grid-template-columns: 1.2fr 0.8fr;
+.cards-grid > [data-card-id],
+.bottom-grid > [data-card-id] {
+    flex: 1 1 360px;
+    min-width: 0;
 }
 
 .main-painel {

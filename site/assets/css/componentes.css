@@ -1086,3 +1086,56 @@ body.modal-exclusao-aberto {
     outline: 2px dashed var(--cor-principal, #2563eb);
     outline-offset: 3px;
 }
+
+.cards-grid > .hero-card[data-card-id],
+.bottom-grid > .hero-card[data-card-id] {
+    flex-basis: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.hero-card[data-card-id] .hero-copy {
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.hero-card[data-card-id] h2 {
+    overflow-wrap: anywhere;
+}
+
+.hero-card[data-card-id] .hero-stats {
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.hero-card[data-card-id] .stat-box {
+    flex: 1 1 120px;
+    min-width: 0;
+}
+
+.card_clima [data-weather-widget] {
+    width: 100%;
+    max-width: 480px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.app-shell.modo-edicao [data-card-id] {
+    cursor: grab;
+}
+
+.app-shell.modo-edicao [data-card-id].dragging {
+    cursor: grabbing;
+    opacity: 0.5;
+}
+
+@media (max-width: 640px) {
+    .hero-card[data-card-id] {
+        padding: 18px;
+    }
+
+    .hero-card[data-card-id] .hero-stats {
+        width: 100%;
+    }
+}
