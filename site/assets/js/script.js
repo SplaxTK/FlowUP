@@ -55,14 +55,7 @@ window.FlowUpNotifications = (function () {
     }
 
     function formatDate(value) {
-        const date = new Date(value);
-        return Number.isNaN(date.getTime()) ? value : date.toLocaleString("pt-BR", {
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit"
-        });
+        return window.FlowUpDateFormat.format(value);
     }
 
     function renderHistory() {
@@ -511,27 +504,9 @@ if (logoutModal) {
 const idioma = document.getElementById("idioma");
 
 if (idioma) idioma.addEventListener("change", function () {
-
     if (this.value === "en") {
-
-        alert(
-            "A tradução para inglês será aplicada em uma próxima versão."
-        );
-
+        alert("A tradução para inglês será aplicada em uma próxima versão.");
     }
-
-});
-
-
-const formatoData = document.getElementById("formatoData");
-
-if (formatoData) formatoData.addEventListener("change", function () {
-
-    console.log(
-        "Formato selecionado:",
-        this.value
-    );
-
 });
 
 const sidebarToggle = document.getElementById("sidebarToggle");

@@ -1,5 +1,13 @@
 <?php
 $siteUrl = $siteUrl ?? '';
+$flowupSessionSettings = $_SESSION['flowup_settings'] ?? [];
+$flowupSessionSettingsJson = json_encode(
+    $flowupSessionSettings,
+    JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT
+);
+if ($flowupSessionSettingsJson === false) {
+    $flowupSessionSettingsJson = '{}';
+}
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR" class="<?php echo basename($_SERVER['SCRIPT_NAME'] ?? '') === 'cadastro.php' ? 'tema-claro-fixo' : ''; ?>">
@@ -23,8 +31,14 @@ $siteUrl = $siteUrl ?? '';
                 resumo: true,
                 planejamento: true,
                 clima: true,
-                pontos: true
+                pontos: true,
+                idioma: 'pt-br',
+                notificacaoTarefas: true,
+                notificacaoMetas: true,
+                notificacaoMimos: true,
+                formatoData: 'br'
             };
+            const sessionSettings = <?php echo $flowupSessionSettingsJson; ?>;
             const validThemes = ['claro', 'escuro'];
             const validColors = ['azul', 'roxo', 'verde', 'laranja', 'ciano', 'ceu', 'turquesa', 'esmeralda', 'lima', 'amarelo', 'ambar', 'vermelho', 'rosa', 'pink', 'fucsia', 'indigo', 'branco', 'prata', 'grafite', 'preto'];
             const validDensities = ['compacta', 'normal', 'espacosa'];
@@ -46,16 +60,21 @@ $siteUrl = $siteUrl ?? '';
                     resumo: typeof source.resumo === 'boolean' ? source.resumo : defaults.resumo,
                     planejamento: typeof source.planejamento === 'boolean' ? source.planejamento : defaults.planejamento,
                     clima: typeof source.clima === 'boolean' ? source.clima : defaults.clima,
-                    pontos: typeof source.pontos === 'boolean' ? source.pontos : defaults.pontos
+                    pontos: typeof source.pontos === 'boolean' ? source.pontos : defaults.pontos,
+                    idioma: ['pt-br', 'en'].includes(source.idioma) ? source.idioma : defaults.idioma,
+                    notificacaoTarefas: typeof source.notificacaoTarefas === 'boolean' ? source.notificacaoTarefas : defaults.notificacaoTarefas,
+                    notificacaoMetas: typeof source.notificacaoMetas === 'boolean' ? source.notificacaoMetas : defaults.notificacaoMetas,
+                    notificacaoMimos: typeof source.notificacaoMimos === 'boolean' ? source.notificacaoMimos : defaults.notificacaoMimos,
+                    formatoData: ['br', 'us'].includes(source.formatoData) ? source.formatoData : defaults.formatoData
                 };
             }
 
-            let preferences = defaults;
+            let preferences = sanitize(Object.assign({}, defaults, sessionSettings));
             if (consented) {
                 try {
                     const stored = localStorage.getItem(storageKey);
                     if (stored !== null) {
-                        preferences = sanitize(JSON.parse(stored));
+                        preferences = sanitize(Object.assign({}, JSON.parse(stored), sessionSettings));
                     }
                 } catch (error) {
                     console.error('Não foi possível ler as preferências locais do FlowUp.', error);
@@ -79,6 +98,8 @@ $siteUrl = $siteUrl ?? '';
                 root.dataset.densidade = activePreferences.densidade;
                 root.dataset.fonte = activePreferences.fonte;
                 root.dataset.negrito = activePreferences.negrito ? 'true' : 'false';
+                root.dataset.idioma = activePreferences.idioma;
+                root.dataset.formatoData = activePreferences.formatoData;
                 if (document.body) {
                     document.body.classList.toggle('escuro', pagePreferences.tema === 'escuro');
                     document.body.classList.toggle('texto-negrito', activePreferences.negrito);
@@ -156,5 +177,6 @@ $siteUrl = $siteUrl ?? '';
 
     <link rel="stylesheet" href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/assets/css/responsivo.css">
 
+    <script src="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/assets/js/date-format.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/date-format.js'); ?>" defer></script>
     <script src="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/assets/js/script.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/script.js'); ?>" defer></script>
 </head>

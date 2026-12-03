@@ -11,7 +11,7 @@
                     <article class="notification-item<?php echo $notificacao['dt_leitura'] === null ? ' notification-unread' : ''; ?>">
                         <h3><?php echo htmlspecialchars($notificacao['titulo'], ENT_QUOTES, 'UTF-8'); ?></h3>
                         <p><?php echo htmlspecialchars($notificacao['mensagem'], ENT_QUOTES, 'UTF-8'); ?></p>
-                        <time datetime="<?php echo htmlspecialchars($notificacao['dt_criacao'], ENT_QUOTES, 'UTF-8'); ?>">
+                        <time datetime="<?php echo date('Y-m-d\TH:i:s', strtotime($notificacao['dt_criacao'])); ?>">
                             <?php echo date('d/m/Y H:i', strtotime($notificacao['dt_criacao'])); ?>
                         </time>
                     </article>

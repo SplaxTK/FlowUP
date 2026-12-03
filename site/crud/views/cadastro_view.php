@@ -131,7 +131,7 @@ $registroEhSuperAdmin = $registro && flowup_user_is_super_admin(['email' => $reg
                                 }
                                 ?>
                             </td>
-                            <td><?php echo e(date('d/m/Y H:i', strtotime($item['criado_em']))); ?></td>
+                            <td><time datetime="<?php echo e(date('Y-m-d\TH:i:s', strtotime($item['criado_em']))); ?>"><?php echo e(date('d/m/Y H:i', strtotime($item['criado_em']))); ?></time></td>
                             <td>
                                 <div class="acoes">
                                     <a href="painel.php?secao=cadastro&acao=editar&email=<?php echo urlencode($item['email']); ?>" class="btn-editar">Editar</a>

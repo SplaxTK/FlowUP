@@ -74,7 +74,7 @@ $recompensasUsuarios = $recompensasUsuarios ?? [];
                             <td><?php echo e(substr($item['descricao'], 0, 50)); ?></td>
                             <td><strong><?php echo e($item['qtd_pon_neces']); ?></strong></td>
                             <td><?php echo e(ucfirst($item['status'] ?? 'Disponível')); ?></td>
-                            <td><?php echo e(date('d/m/Y', strtotime($item['data_criacao']))); ?></td>
+                            <td><time datetime="<?php echo e(date('Y-m-d', strtotime($item['data_criacao']))); ?>"><?php echo e(date('d/m/Y', strtotime($item['data_criacao']))); ?></time></td>
                             <td>
                                 <div class="acoes">
                                     <a href="painel.php?secao=recompensa&acao=editar&id=<?php echo e($item['id_recompensa']); ?>" class="btn-editar">Editar</a>
@@ -114,7 +114,7 @@ $recompensasUsuarios = $recompensasUsuarios ?? [];
                             <td><?php echo e(substr($item['descricao'], 0, 50)); ?></td>
                             <td><strong><?php echo e($item['qtd_pon_neces']); ?></strong></td>
                             <td><?php echo e(ucfirst($item['status'] ?? 'Disponível')); ?></td>
-                            <td><?php echo e(date('d/m/Y', strtotime($item['data_criacao']))); ?></td>
+                            <td><time datetime="<?php echo e(date('Y-m-d', strtotime($item['data_criacao']))); ?>"><?php echo e(date('d/m/Y', strtotime($item['data_criacao']))); ?></time></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>

@@ -163,13 +163,13 @@
         const selectedColor = form.querySelector('input[name="cor"]:checked');
         const selectedDensity = form.querySelector('input[name="densidade"]:checked');
         const selectedFontSize = form.querySelector('input[name="fonte"]:checked');
-        const values = {
+        const values = Object.assign({}, preferencesApi.get(), {
             tema: theme.value,
             cor: selectedColor ? selectedColor.value : preferenceDefaults.cor,
             densidade: selectedDensity ? selectedDensity.value : preferenceDefaults.densidade,
             fonte: selectedFontSize ? selectedFontSize.value : preferenceDefaults.fonte,
             negrito: bold.checked
-        };
+        });
         Object.keys(homeInputs).forEach(function (key) {
             values[key] = homeInputs[key].checked;
         });
@@ -304,7 +304,13 @@
             confirmRestore.addEventListener('click', function () {
                 closeRestoreModal();
                 saveValues(
-                    preferenceDefaults,
+                    Object.assign({}, preferenceDefaults, {
+                        idioma: savedValues.idioma,
+                        formatoData: savedValues.formatoData,
+                        notificacaoTarefas: savedValues.notificacaoTarefas,
+                        notificacaoMetas: savedValues.notificacaoMetas,
+                        notificacaoMimos: savedValues.notificacaoMimos
+                    }),
                     'Personalizações restauradas com sucesso.',
                     'Personalizações restauradas nesta visita. Aceite os cookies para salvá-las.'
                 );
