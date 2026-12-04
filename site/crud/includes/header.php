@@ -1,16 +1,21 @@
 <?php
 // Valores padrão para evitar avisos de variáveis não definidas.
 $secao = $secao ?? '';
+$flowupDateFormat = $_SESSION['flowup_settings']['formatoData'] ?? null;
+if (!in_array($flowupDateFormat, ['br', 'us'], true)) {
+    $flowupDateFormat = null;
+}
 ?>
 
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR"<?php if ($flowupDateFormat !== null): ?> data-formato-data="<?php echo htmlspecialchars($flowupDateFormat, ENT_QUOTES, 'UTF-8'); ?>"<?php endif; ?>>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FlowUP - CRUD</title>
     <link rel="icon" type="image/x-icon" href="./assets/flowUp.png">
     <link rel="stylesheet" href="./assets/style.css">
+    <script src="../assets/js/date-format.js?v=<?php echo filemtime(__DIR__ . '/../../assets/js/date-format.js'); ?>" defer></script>
 </head>
 <body>
     <div class="navbar">

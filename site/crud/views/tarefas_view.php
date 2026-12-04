@@ -74,7 +74,7 @@ $tarefasUsuarios = $tarefasUsuarios ?? [];
                             <td><?php echo e(substr($item['descricao'], 0, 50)); ?></td>
                             <td><strong><?php echo e($item['qtd_pon_ganho']); ?></strong></td>
                             <td><?php echo e(ucfirst($item['status'] ?? 'Pendente')); ?></td>
-                            <td><?php echo e(date('d/m/Y', strtotime($item['data_criacao']))); ?></td>
+                            <td><time datetime="<?php echo e(date('Y-m-d', strtotime($item['data_criacao']))); ?>"><?php echo e(date('d/m/Y', strtotime($item['data_criacao']))); ?></time></td>
                             <td>
                                 <div class="acoes">
                                     <a href="painel.php?secao=tarefas&acao=editar&id=<?php echo e($item['id_tarefas']); ?>" class="btn-editar">Editar</a>
@@ -116,7 +116,7 @@ $tarefasUsuarios = $tarefasUsuarios ?? [];
                             <td><?php echo e(ucfirst($item['tipo'])); ?></td>
                             <td><strong><?php echo e($item['qtd_pon_ganho']); ?></strong></td>
                             <td><?php echo e(ucfirst($item['status'])); ?></td>
-                            <td><?php echo e(date('d/m/Y', strtotime($item['data_criacao']))); ?></td>
+                            <td><time datetime="<?php echo e(date('Y-m-d', strtotime($item['data_criacao']))); ?>"><?php echo e(date('d/m/Y', strtotime($item['data_criacao']))); ?></time></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
