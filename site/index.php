@@ -63,10 +63,12 @@ $blocos = [
             <div class="card-title">Lista de tarefas</div>
         </article>',
     'clima' => '
-        <article class="card card_clima" data-preferencia-inicio="clima" data-card-id="clima">
-            <div class="card-title">Clima</div>
-            <p class="weather-status" data-weather-status></p>
-            <div class="elfsight-app-f3057ea1-0a30-4ca5-9abd-1cdefccf7fb0" data-elfsight-app-lazy data-weather-widget hidden></div>
+        <article class="clima_card" data-preferencia-inicio="clima" data-card-id="clima">
+            <link rel="stylesheet" href="./assets/css/clima.css">
+            <div id="widget-clima" class="widget-clima">
+                Carregando clima...
+            </div>
+            <script src="./assets/js/clima.js"></script>
         </article>'
 ];
 
