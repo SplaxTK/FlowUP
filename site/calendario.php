@@ -21,7 +21,7 @@ require_once __DIR__ . '/includes/header.php';
 <body class="calendar-page">
     <div class="app-shell">
 
-        <aside class="sidebar" id="primarySidebar">
+        <aside class="sidebar skeleton" id="primarySidebar" aria-busy="true" data-skeleton-container>
 
             <div class="sidebar-header">
                 <div class="logo">
@@ -105,7 +105,7 @@ require_once __DIR__ . '/includes/header.php';
         </aside>
 
         <div class="main-panel">
-            <header class="topbar">
+            <header class="topbar skeleton" aria-busy="true" data-skeleton-container>
                 <div>
                     <p class="small-label">Seu espaço, seu tempo</p>
                     <h1>Calendário</h1>
@@ -160,7 +160,7 @@ require_once __DIR__ . '/includes/header.php';
 
             <main class="content">
                 <section class="calendar-workspace">
-                    <div class="calendar-page-actions">
+                    <div class="calendar-page-actions" data-calendar-controls-loading>
                         <div class="calendar-create-menu">
                             <button
                                 class="calendar-button primary-button calendar-create-event"
@@ -182,7 +182,7 @@ require_once __DIR__ . '/includes/header.php';
                         </div>
                     </div>
 
-                    <div class="calendar-toolbar">
+                    <div class="calendar-toolbar" data-calendar-controls-loading>
 
                         <div class="calendar-date-controls">
 
@@ -274,7 +274,7 @@ require_once __DIR__ . '/includes/header.php';
                     </div>
 
                     <!-- CALENDÁRIO -->
-                    <div class="calendar-card">
+                    <div class="calendar-card skeleton" aria-busy="true" data-skeleton-container data-skeleton-async>
                         <div id="calendar"></div>
                     </div>
 

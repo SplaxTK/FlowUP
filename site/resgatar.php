@@ -198,7 +198,7 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 <body>
     <div class="app-shell">
-        <aside class="sidebar" id="primarySidebar">
+        <aside class="sidebar skeleton" id="primarySidebar" aria-busy="true" data-skeleton-container>
             <div class="sidebar-header">
                 <div class="logo"><span class="sidebar-logo-text">FlowUp</span></div>
                 <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Recolher menu lateral" aria-expanded="true" aria-controls="primarySidebar">
@@ -216,7 +216,7 @@ require_once __DIR__ . '/includes/header.php';
             </nav>
         </aside>
         <div class="main-painel">
-            <header class="topbar reward-topbar">
+            <header class="topbar reward-topbar skeleton" aria-busy="true" data-skeleton-container>
                 <div><p class="small-label">Recompensas</p><h1>Troque seus pontos por recompensas</h1></div>
                 <div class="topbar-actions points-actions"><span class="points-badge" aria-label="Pontos acumulados"><?php echo number_format($pontosUsuario, 0, ',', '.'); ?> pts</span></div>
                 <?php require __DIR__ . '/includes/profile_menu.php'; ?>
@@ -273,7 +273,7 @@ require_once __DIR__ . '/includes/header.php';
                                 $canRedeem = $pontosUsuario >= (int) $reward['qtd_pon_neces'];
                                 $isOwner = $userId !== null && (int) ($reward['user_id'] ?? 0) === $userId;
                             ?>
-                                <article class="card reward-card" data-reward-card data-reward-cost="<?php echo (int) $reward['qtd_pon_neces']; ?>" data-reward-affordable="<?php echo $canRedeem ? 'true' : 'false'; ?>">
+                                <article class="card reward-card skeleton" data-reward-card data-reward-cost="<?php echo (int) $reward['qtd_pon_neces']; ?>" data-reward-affordable="<?php echo $canRedeem ? 'true' : 'false'; ?>" aria-busy="true" data-skeleton-container>
                                     <h3><?php echo htmlspecialchars($reward['descricao'], ENT_QUOTES, 'UTF-8'); ?></h3>
                                     <p>Use seus pontos para resgatar esta recompensa.</p>
                                     <div class="reward-footer">
@@ -298,7 +298,7 @@ require_once __DIR__ . '/includes/header.php';
                                     </div>
                                 </article>
                             <?php endforeach; ?>
-                            <?php if (!$rewards): ?><div class="card empty-state">Nenhuma recompensa cadastrada ainda.</div><?php endif; ?>
+                            <?php if (!$rewards): ?><div class="card empty-state skeleton" aria-busy="true" data-skeleton-container>Nenhuma recompensa cadastrada ainda.</div><?php endif; ?>
                         </div>
                     </div>
                 </section>

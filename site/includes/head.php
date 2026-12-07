@@ -16,6 +16,7 @@ if ($flowupSessionSettingsJson === false) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo htmlspecialchars($pageTitle ?? 'FlowUp', ENT_QUOTES, 'UTF-8'); ?></title>
     <link rel="icon" type="image/png" href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/assets/img/flowUp02.png">
+    <script>document.documentElement.classList.add('flowup-loading');</script>
     
     <script>
         (function () {
@@ -160,7 +161,7 @@ if ($flowupSessionSettingsJson === false) {
 
     <link rel="stylesheet" href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/assets/css/base.css">
     <link rel="stylesheet" href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/assets/css/layout.css">
-    <link rel="stylesheet" href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/assets/css/componentes.css">
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/assets/css/componentes.css?v=<?php echo filemtime(__DIR__ . '/../assets/css/componentes.css'); ?>">
     <link rel="stylesheet" href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/assets/css/paginas.css">
     <link rel="stylesheet" href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/assets/css/tema-escuro.css?v=<?php echo filemtime(__DIR__ . '/../assets/css/tema-escuro.css'); ?>">
 

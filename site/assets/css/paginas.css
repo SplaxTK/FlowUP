@@ -415,6 +415,7 @@ body.cadastro-page .form-link-text {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+    margin-bottom: 12px;
 }
 
 .reward-heading-tools {
@@ -836,6 +837,10 @@ html[data-cor] .complete-button:disabled {
     display: flex;
     flex-direction: column;
     gap: 20px;
+}
+
+.personalizar-content form[aria-busy="true"] {
+    pointer-events: none;
 }
 
 .opcao h3 {

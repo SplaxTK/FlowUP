@@ -40,7 +40,7 @@ $metasHoje = flowup_metas_hoje($pdo, $userId);
 
 $blocos = [
     'resumo' => '
-        <article class="hero-card" data-preferencia-inicio="resumo" data-card-id="resumo">
+        <article class="hero-card skeleton" data-preferencia-inicio="resumo" data-card-id="resumo" aria-busy="true" data-skeleton-container>
             <div class="hero-copy">
                 <p class="small-label">Hoje</p>
                 <h2>Organize sua rotina com mais clareza</h2>
@@ -51,15 +51,15 @@ $blocos = [
             </div>
         </article>',
     'planejamento' => '
-        <article class="card large-card" data-preferencia-inicio="planejamento" data-card-id="planejamento">
+        <article class="card large-card skeleton" data-preferencia-inicio="planejamento" data-card-id="planejamento" aria-busy="true" data-skeleton-container>
             <div class="card-title">Planejamento</div>
         </article>',
     'calendario' => '
-        <article class="card" data-preferencia-inicio="calendario" data-card-id="calendario">
+        <article class="card skeleton" data-preferencia-inicio="calendario" data-card-id="calendario" aria-busy="true" data-skeleton-container>
             <div class="card-title">Calendário</div>
         </article>',
     'tarefas' => '
-        <article class="card" data-preferencia-inicio="tarefas" data-card-id="tarefas">
+        <article class="card skeleton" data-preferencia-inicio="tarefas" data-card-id="tarefas" aria-busy="true" data-skeleton-container>
             <div class="card-title">Lista de tarefas</div>
         </article>',
     'clima' => '
@@ -85,7 +85,7 @@ require_once __DIR__ . '/includes/header.php';
 
 <body>
     <div class="app-shell">
-        <aside class="sidebar" id="primarySidebar">
+        <aside class="sidebar skeleton" id="primarySidebar" aria-busy="true" data-skeleton-container>
             <div class="sidebar-header">
                 <div class="logo"><span class="sidebar-logo-text">FlowUp</span></div>
                 <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Recolher menu lateral" aria-expanded="true" aria-controls="primarySidebar">
@@ -104,7 +104,7 @@ require_once __DIR__ . '/includes/header.php';
         </aside>
 
         <div class="main-painel">
-            <header class="topbar">
+            <header class="topbar skeleton" aria-busy="true" data-skeleton-container>
                 <div>
                     <p class="small-label">Dashboard</p>
                     <h1>Bem-vindo ao FlowUp</h1>

@@ -195,6 +195,7 @@
 
     function renderCalendar() {
         const calendarElement = document.getElementById("calendar");
+        const calendarCard = calendarElement.closest(".calendar-card[data-skeleton-async]");
         calendar = new FullCalendar.Calendar(calendarElement, {
             initialView: "timeGridWeek",
             views: {
@@ -218,6 +219,17 @@
                     .then(function (response) { if (!response.ok) throw new Error("Não foi possível carregar seus eventos."); return response.json(); })
                     .then(success)
                     .catch(function (error) { toast(error.message, true); failure(error); });
+            },
+            loading: function (isLoading) {
+                if (isLoading) return;
+                document.querySelectorAll("[data-calendar-controls-loading]").forEach(function (controls) {
+                    controls.removeAttribute("data-calendar-controls-loading");
+                });
+                if (!calendarCard) return;
+                calendarCard.classList.remove("skeleton");
+                calendarCard.setAttribute("aria-busy", "false");
+                calendarCard.removeAttribute("data-skeleton-container");
+                calendarCard.removeAttribute("data-skeleton-async");
             },
             datesSet: function (info) {
                 calendarTitle.textContent = info.view.title;

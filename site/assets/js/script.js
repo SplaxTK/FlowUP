@@ -589,3 +589,18 @@ if (perfilActions && perfilButton && perfilMenu) {
         }
     });
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  const skeletons = document.querySelectorAll('.skeleton:not([data-skeleton-async])');
+
+  skeletons.forEach((el) => {
+    el.classList.remove('skeleton');
+  });
+
+  document.querySelectorAll('[data-skeleton-container]:not([data-skeleton-async])').forEach((container) => {
+    container.setAttribute('aria-busy', 'false');
+    container.removeAttribute('data-skeleton-container');
+  });
+
+  document.documentElement.classList.remove('flowup-loading');
+});
