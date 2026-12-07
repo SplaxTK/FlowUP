@@ -40,9 +40,19 @@ body.escuro .task-count {
     border-color: #3b5c91;
 }
 
-body.escuro .add-task-icon,
-body.escuro .add-reward-icon {
-    filter: invert(1);
+body.escuro .task-group-toggle,
+body.escuro .add-task-button,
+body.escuro .add-reward-button {
+    border-color: color-mix(in srgb, var(--cor-principal) 35%, #374151);
+    background: color-mix(in srgb, var(--cor-principal) 18%, #1f2937);
+    color: var(--cor-principal);
+}
+
+body.escuro .task-group-toggle:hover,
+body.escuro .add-task-button:hover,
+body.escuro .add-reward-button:hover {
+    border-color: color-mix(in srgb, var(--cor-principal) 50%, #4b5563);
+    background: color-mix(in srgb, var(--cor-principal) 25%, #1f2937);
 }
 
 body.escuro .points-badge {

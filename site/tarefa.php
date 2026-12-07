@@ -227,7 +227,7 @@ require_once __DIR__ . '/includes/header.php';
 
 <body>
     <div class="app-shell">
-        <aside class="sidebar" id="primarySidebar">
+        <aside class="sidebar skeleton" id="primarySidebar" aria-busy="true" data-skeleton-container>
             <div class="sidebar-header">
                 <div class="logo"><span class="sidebar-logo-text">FlowUp</span></div>
                 <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Recolher menu lateral" aria-expanded="true" aria-controls="primarySidebar">
@@ -245,7 +245,7 @@ require_once __DIR__ . '/includes/header.php';
         </nav>
     </aside>
     <div class="main-painel">
-        <header class="topbar">
+        <header class="topbar skeleton" aria-busy="true" data-skeleton-container>
             <div><p class="small-label">Organização</p><h1>Suas tarefas</h1></div>
             <div class="topbar-actions points-actions"><span class="points-badge" aria-label="Pontos acumulados"><?php echo number_format($pontosUsuario, 0, ',', '.'); ?> pts</span></div>
 
@@ -307,7 +307,7 @@ require_once __DIR__ . '/includes/header.php';
                             $diasAteReset = PHP_INT_MAX;
                         }
                         ?>
-                        <section class="card task-group" data-task-group data-task-type="<?php echo htmlspecialchars($tipo, ENT_QUOTES, 'UTF-8'); ?>" data-reset-days="<?php echo $diasAteReset; ?>">
+                        <section class="card task-group skeleton" data-task-group data-task-type="<?php echo htmlspecialchars($tipo, ENT_QUOTES, 'UTF-8'); ?>" data-reset-days="<?php echo $diasAteReset; ?>" aria-busy="true" data-skeleton-container>
                             <div class="task-group-heading">
                                 <div><p class="small-label"><?php echo $tipo === 'diaria' ? 'Recomeça hoje' : 'Seu ritmo'; ?></p><h2><?php echo $titulo; ?></h2></div>
                                 <div class="task-group-tools">

@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 <body>
     <div class="app-shell">
-        <aside class="sidebar" id="primarySidebar">
+        <aside class="sidebar skeleton" id="primarySidebar" aria-busy="true" data-skeleton-container>
             <div class="sidebar-header">
                 <div class="logo"><span class="sidebar-logo-text">FlowUp</span></div>
                 <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Recolher menu lateral" aria-expanded="true" aria-controls="primarySidebar">
@@ -23,7 +23,7 @@ require_once __DIR__ . '/includes/header.php';
         </aside>
 
         <div class="main-painel">
-            <header class="topbar">
+            <header class="topbar skeleton" aria-busy="true" data-skeleton-container>
                 <div>
                     <p class="small-label">Acessibilidade</p>
                     <h1>Acessibilidade</h1>

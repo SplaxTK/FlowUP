@@ -148,16 +148,17 @@
 
 .add-task-button,
 .add-reward-button {
+    position: relative;
     display: grid;
     flex: 0 0 32px;
     width: 32px;
     height: 32px;
     padding: 0;
     place-items: center;
-    background: #eef4ff;
+    background: color-mix(in srgb, var(--cor-principal) 8%, white);
     border-radius: 50%;
-    border: none;
-    color: #2563eb;
+    border: 1px solid color-mix(in srgb, var(--cor-principal) 28%, #dbe3ef);
+    color: var(--cor-principal-hover);
 }
 
 .add-task-icon,
@@ -166,11 +167,27 @@
     width: 18px;
     height: 18px;
     object-fit: contain;
+    visibility: hidden;
+}
+
+.add-task-button::before,
+.add-reward-button::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    background:
+        linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat,
+        linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat;
+    transform: translate(-50%, -50%);
 }
 
 .add-task-button:hover,
 .add-reward-button:hover {
-    background: #dbeafe;
+    border-color: color-mix(in srgb, var(--cor-principal) 48%, #cfe0ff);
+    background: color-mix(in srgb, var(--cor-principal) 15%, white);
 }
 
 /* -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
@@ -1142,6 +1159,287 @@ body.modal-exclusao-aberto {
     }
 }
 
+/* -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+          Skeleton Loader
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- */
+
+:root {
+  --skeleton-base: #e8edf5;
+  --skeleton-highlight: rgba(255, 255, 255, 0.85);
+}
+
+html[data-tema="escuro"] {
+  --skeleton-base: #374151;
+  --skeleton-highlight: rgba(255, 255, 255, 0.12);
+}
+
+.skeleton {
+  --skeleton-base: #e8edf5;
+  --skeleton-highlight: rgba(255, 255, 255, 0.85);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: transparent !important;
+  background-color: var(--skeleton-base) !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  user-select: none;
+  pointer-events: none;
+}
+
+.sidebar.skeleton {
+  --skeleton-base: rgba(255, 255, 255, 0.08);
+  --skeleton-highlight: rgba(255, 255, 255, 0.14);
+  position: fixed;
+  border-radius: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: #fff !important;
+  background: linear-gradient(180deg, var(--cor-sidebar-a), var(--cor-sidebar-b)) !important;
+  border-right-color: #e5e7eb !important;
+}
+
+.topbar.skeleton {
+  border-radius: 0;
+  overflow: visible;
+  isolation: auto;
+  color: inherit !important;
+  background-color: #fff !important;
+  border-bottom-color: #e5e7eb !important;
+}
+
+.sidebar.skeleton::before,
+.sidebar.skeleton::after,
+.topbar.skeleton::before,
+.topbar.skeleton::after {
+  content: none;
+}
+
+.sidebar.skeleton .side-nav > a {
+  position: relative;
+  overflow: hidden;
+  color: transparent !important;
+  background-color: var(--skeleton-base) !important;
+  background-image: none !important;
+}
+
+.sidebar.skeleton .side-nav > a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--skeleton-highlight), transparent);
+  pointer-events: none;
+  animation: shimmer 1.4s infinite;
+}
+
+.sidebar.skeleton .side-nav > a > img {
+  visibility: hidden;
+}
+
+.card.skeleton,
+.hero-card.skeleton,
+.calendar-card.skeleton {
+  --skeleton-base: #e5e7eb;
+  --skeleton-highlight: rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
+}
+
+.skeleton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  background-color: var(--skeleton-base);
+  pointer-events: none;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1001;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--skeleton-highlight),
+    transparent
+  );
+  animation: shimmer 1.4s infinite;
+}
+
+html[data-tema="escuro"] .skeleton {
+  --skeleton-base: #374151;
+  --skeleton-highlight: rgba(255, 255, 255, 0.12);
+}
+
+html[data-tema="escuro"] .sidebar.skeleton,
+body.escuro .sidebar.skeleton {
+  --skeleton-base: rgba(255, 255, 255, 0.08);
+  --skeleton-highlight: rgba(255, 255, 255, 0.14);
+}
+
+html[data-tema="escuro"] .topbar.skeleton {
+  border-bottom-color: #374151 !important;
+}
+
+body.escuro .topbar.skeleton {
+  background-color: #1f2937 !important;
+  border-bottom-color: #374151 !important;
+}
+
+html.flowup-loading .app-shell button:not(.card button):not(.hero-card button):not(.calendar-card button):not(.sidebar button):not(.topbar button):not([hidden] button),
+html.flowup-loading .app-shell .task-search,
+.topbar.skeleton .small-label,
+.topbar.skeleton h1,
+.topbar.skeleton .points-badge,
+.topbar.skeleton button,
+.topbar.skeleton a,
+.topbar.skeleton input:not([type="file"]),
+.topbar.skeleton select,
+.calendar-page-actions[data-calendar-controls-loading] button,
+.calendar-toolbar[data-calendar-controls-loading] button,
+.calendar-toolbar[data-calendar-controls-loading] input,
+.calendar-toolbar[data-calendar-controls-loading] select,
+.calendar-toolbar[data-calendar-controls-loading] h2,
+.calendar-toolbar[data-calendar-controls-loading] .calendar-search {
+  color: transparent !important;
+  background-color: var(--skeleton-base) !important;
+  background-image: linear-gradient(
+    90deg,
+    var(--skeleton-base) 20%,
+    var(--skeleton-highlight) 50%,
+    var(--skeleton-base) 80%
+  ) !important;
+  background-position: 100% 0 !important;
+  background-repeat: no-repeat !important;
+  background-size: 200% 100% !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  animation: skeleton-background-shimmer 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.topbar.skeleton .small-label,
+.topbar.skeleton h1,
+.calendar-toolbar[data-calendar-controls-loading] h2 {
+  width: max-content;
+  max-width: 100%;
+  border-radius: 4px;
+}
+
+.topbar.skeleton .points-badge::before {
+  visibility: hidden;
+}
+
+.topbar.skeleton .notifications-badge {
+  visibility: hidden;
+}
+
+.topbar.skeleton button img,
+.topbar.skeleton button svg,
+.topbar.skeleton a img,
+.topbar.skeleton a svg,
+.topbar.skeleton .notifications-badge,
+.calendar-toolbar[data-calendar-controls-loading] .calendar-search > span {
+  visibility: hidden;
+}
+
+html.flowup-loading .app-shell .task-search {
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+html.flowup-loading .app-shell .task-search-icon {
+  visibility: hidden;
+}
+
+html.flowup-loading .app-shell .task-search input {
+  border-color: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: transparent !important;
+  caret-color: transparent;
+}
+
+html.flowup-loading .app-shell .task-search input::placeholder {
+  color: transparent !important;
+  opacity: 0 !important;
+}
+
+html.flowup-loading .app-shell .filter-button .filter-icon-light,
+html.flowup-loading .app-shell .filter-button .filter-icon-dark {
+  visibility: hidden;
+}
+
+.topbar.skeleton button::before,
+.topbar.skeleton button::after,
+.topbar.skeleton a::before,
+.topbar.skeleton a::after,
+html.flowup-loading .app-shell button:not(.card button):not(.hero-card button):not(.calendar-card button):not(.sidebar button):not(.topbar button):not([hidden] button)::before,
+html.flowup-loading .app-shell button:not(.card button):not(.hero-card button):not(.calendar-card button):not(.sidebar button):not(.topbar button):not([hidden] button)::after {
+  content: none !important;
+}
+
+.topbar.skeleton button *,
+.topbar.skeleton a *,
+html.flowup-loading .app-shell button:not(.card button):not(.hero-card button):not(.calendar-card button):not(.sidebar button):not(.topbar button):not([hidden] button) * {
+  color: transparent !important;
+}
+
+.calendar-toolbar[data-calendar-controls-loading] .calendar-search input {
+  border-color: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: transparent !important;
+}
+
+.calendar-toolbar[data-calendar-controls-loading] .calendar-search input::placeholder {
+  color: transparent !important;
+  opacity: 0 !important;
+}
+
+html.flowup-loading .app-shell button:not(.card button):not(.hero-card button):not(.calendar-card button):not(.sidebar button):not(.topbar button):not([hidden] button) img,
+html.flowup-loading .app-shell button:not(.card button):not(.hero-card button):not(.calendar-card button):not(.sidebar button):not(.topbar button):not([hidden] button) svg {
+  visibility: hidden;
+}
+
+.calendar-page-actions[data-calendar-controls-loading] button *,
+.calendar-toolbar[data-calendar-controls-loading] button *,
+.calendar-toolbar[data-calendar-controls-loading] .calendar-search input {
+  color: transparent !important;
+}
+
+@keyframes skeleton-background-shimmer {
+  to { background-position: -100% 0; }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after,
+  .sidebar.skeleton .side-nav > a::after,
+  html.flowup-loading .app-shell button:not(.card button):not(.hero-card button):not(.calendar-card button):not(.sidebar button):not(.topbar button):not([hidden] button),
+  .topbar.skeleton .small-label,
+  .topbar.skeleton h1,
+  .topbar.skeleton .points-badge,
+  .topbar.skeleton button,
+  .topbar.skeleton a,
+  .topbar.skeleton input:not([type="file"]),
+  .topbar.skeleton select,
+  html.flowup-loading .app-shell .task-search,
+  .calendar-page-actions[data-calendar-controls-loading] button,
+  .calendar-toolbar[data-calendar-controls-loading] button,
+  .calendar-toolbar[data-calendar-controls-loading] input,
+  .calendar-toolbar[data-calendar-controls-loading] select,
+  .calendar-toolbar[data-calendar-controls-loading] h2,
+  .calendar-toolbar[data-calendar-controls-loading] .calendar-search {
+    animation: none;
+    opacity: 0.45;
+  }
 @media (max-width: 900px) {
     .edit-dashbord-button {
         right: 16px;

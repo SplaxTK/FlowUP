@@ -3,7 +3,7 @@
 ?>
 <body>
     <div class="app-shell">
-        <aside class="sidebar" id="primarySidebar">
+        <aside class="sidebar skeleton" id="primarySidebar" aria-busy="true" data-skeleton-container>
             <div class="sidebar-header">
                 <div class="logo"><span class="sidebar-logo-text">FlowUp</span></div>
                 <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Recolher menu lateral" aria-expanded="true" aria-controls="primarySidebar">
@@ -22,7 +22,7 @@
         </aside>
 
         <div class="main-painel">
-            <header class="topbar">
+            <header class="topbar skeleton" aria-busy="true" data-skeleton-container>
                 <div>
                     <p class="small-label">Personalizar</p>
                     <h1>Personalize seu espaço</h1>
@@ -36,8 +36,8 @@
             </header>
 
             <main class="content personalizar-content">
-                <form method="post">
-                    <section class="card personalizar-card">
+                <form method="post" aria-busy="true" data-skeleton-container>
+                    <section class="card personalizar-card skeleton" aria-busy="true" data-skeleton-container>
                         <div class="titulo-card">
                             <div class="icone icone-tema"><img class="img-icon icone-claro" src="assets/img/icons/brush-icon.png" alt="Pincel" aria-hidden="true"><img class="img-icon icone-escuro" src="assets/img/icons/brush-icon-2.png" alt="" aria-hidden="true"></div>
                             
@@ -58,7 +58,10 @@
                         </div>
 
                         <div class="opcao">
-                            <div><h3>Cor principal</h3><p>Escolha a cor dos principais elementos.</p></div>
+                            <div>
+                                <h3>Cor principal</h3>
+                                <p>Escolha a cor dos principais elementos.</p>
+                            </div>
                             <div class="cores">
                                 <label title="Azul"><input type="radio" name="cor" value="azul" aria-label="Azul"><span class="cor azul"></span></label>
                                 <label title="Índigo"><input type="radio" name="cor" value="indigo" aria-label="Índigo"><span class="cor indigo"></span></label>
@@ -107,7 +110,7 @@
                         </label>
                     </section>
 
-                    <section class="card personalizar-card">
+                    <section class="card personalizar-card skeleton" aria-busy="true" data-skeleton-container>
                         <div class="titulo-card">
                             <div class="icone icone-tema"><img class="img-icon icone-claro" src="assets/img/icons/home-icon.png" alt="Casa" aria-hidden="true"><img class="img-icon icone-escuro" src="assets/img/icons/home-icon-2.png" alt="" aria-hidden="true"></div>
                             <div><h2>Página inicial</h2><p>Escolha quais blocos deseja visualizar no painel.</p></div>
@@ -120,7 +123,7 @@
                         <label class="switch-item"><div><strong>Pontos</strong><span>Mostrar seus pontos no painel.</span></div><input type="checkbox" name="pontos" checked><span class="switch"></span></label>
                     </section>
 
-                    <section class="card personalizar-card">
+                    <section class="card personalizar-card skeleton" aria-busy="true" data-skeleton-container>
                         <div class="titulo-card">
                             <div class="icone icone-tema"><img class="img-icon icone-claro" src="assets/img/icons/cookie-icon.png" alt="Cookie" aria-hidden="true"><img class="img-icon icone-escuro" src="assets/img/icons/cookie-icon-2.png" alt="" aria-hidden="true"></div>
                             <div><h2>Privacidade e cookies</h2><p>Revise sua escolha de cookies e armazenamento local.</p></div>
