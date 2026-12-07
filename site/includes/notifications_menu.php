@@ -4,21 +4,29 @@
         <span class="notifications-badge" data-notifications-badge hidden></span>
     </button>
     <section class="notifications-panel" id="notificationsPanel" aria-label="Notificações recentes" hidden>
-        <h2>Notificações</h2>
-        <?php if ($notificacoes): ?>
-            <div class="notifications-list">
-                <?php foreach ($notificacoes as $notificacao): ?>
-                    <article class="notification-item<?php echo $notificacao['dt_leitura'] === null ? ' notification-unread' : ''; ?>">
-                        <h3><?php echo htmlspecialchars($notificacao['titulo'], ENT_QUOTES, 'UTF-8'); ?></h3>
-                        <p><?php echo htmlspecialchars($notificacao['mensagem'], ENT_QUOTES, 'UTF-8'); ?></p>
-                        <time datetime="<?php echo date('Y-m-d\TH:i:s', strtotime($notificacao['dt_criacao'])); ?>">
-                            <?php echo date('d/m/Y H:i', strtotime($notificacao['dt_criacao'])); ?>
-                        </time>
-                    </article>
-                <?php endforeach; ?>
-            </div>
-        <?php else: ?>
-            <p class="notifications-empty">Você não tem notificações.</p>
-        <?php endif; ?>
+        <div class="notifications-panel-header">
+            <h2>Notificações</h2>
+            <?php if (flowup_user_id() !== null): ?>
+                <button
+                    class="notifications-clear-button"
+                    type="button"
+                    aria-label="Limpar notificações"
+                    data-notifications-clear
+                    data-endpoint="<?php echo htmlspecialchars($siteUrl . '/includes/limpar_notificacoes.php', ENT_QUOTES, 'UTF-8'); ?>"
+                >Limpar notificações</button>
+            <?php endif; ?>
+        </div>
+        <div class="notifications-list">
+            <?php foreach ($notificacoes as $notificacao): ?>
+                <article class="notification-item<?php echo $notificacao['dt_leitura'] === null ? ' notification-unread' : ''; ?>">
+                    <h3><?php echo htmlspecialchars($notificacao['titulo'], ENT_QUOTES, 'UTF-8'); ?></h3>
+                    <p><?php echo htmlspecialchars($notificacao['mensagem'], ENT_QUOTES, 'UTF-8'); ?></p>
+                    <time datetime="<?php echo date('Y-m-d\TH:i:s', strtotime($notificacao['dt_criacao'])); ?>">
+                        <?php echo date('d/m/Y H:i', strtotime($notificacao['dt_criacao'])); ?>
+                    </time>
+                </article>
+            <?php endforeach; ?>
+        </div>
+        <p class="notifications-empty"<?php echo $notificacoes ? ' hidden' : ''; ?>>Você não tem notificações.</p>
     </section>
 </div>
