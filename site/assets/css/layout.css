@@ -531,8 +531,29 @@ body:not(.tela-login-body) .topbar {
 }
 
 .notifications-panel h2 {
-    margin: 0 0 12px;
+    margin: 0;
     font-size: 1rem;
+}
+
+.notifications-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.notifications-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+}
+
+.notifications-header h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #212529;
 }
 
 .notifications-list {
@@ -569,6 +590,24 @@ body:not(.tela-login-body) .topbar {
     margin-top: 8px;
     color: #878c96;
     font-size: 0.75rem;
+}
+
+.notifications-clear-button {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: #0d6efd;
+    cursor: pointer;
+    transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+
+.notifications-clear-button:hover {
+    color: #0a58ca;
+    text-decoration: underline;
 }
 
 .perfil-user-icon {

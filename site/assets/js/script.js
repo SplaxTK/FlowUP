@@ -17,7 +17,7 @@ window.FlowUpNotifications = (function () {
     }
     const badge = document.querySelector("[data-notifications-badge]");
     const storageKey = "flowup_notification_history_" + (container ? container.dataset.notificationsUser : "visitante");
-    const serverItems = list ? Array.from(list.querySelectorAll(".notification-item")).map(function (item) {
+    let serverItems = list ? Array.from(list.querySelectorAll(".notification-item")).map(function (item) {
         const time = item.querySelector("time");
         return {
             title: item.querySelector("h3").textContent,
@@ -156,6 +156,13 @@ window.FlowUpNotifications = (function () {
         showToast(text, type);
     }
 
+    function clear() {
+        serverItems = [];
+        history = [];
+        saveHistory();
+        renderHistory();
+    }
+
     readHistory();
     renderHistory();
 
@@ -187,7 +194,7 @@ window.FlowUpNotifications = (function () {
         });
     }
 
-    return Object.freeze({ notify: notify });
+    return Object.freeze({ notify: notify, clear: clear });
 })();
 
 // ==========================
@@ -603,4 +610,35 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.documentElement.classList.remove('flowup-loading');
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    const clearBtn = document.querySelector('[data-notifications-clear]');
+
+    if (clearBtn) {
+        clearBtn.addEventListener('click', async () => {
+            if (clearBtn.disabled) return;
+
+            clearBtn.disabled = true;
+            try {
+                const response = await fetch(clearBtn.dataset.endpoint, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: { 'Accept': 'application/json' }
+                });
+                const result = await response.json();
+
+                if (!response.ok || !result.sucesso) {
+                    throw new Error(result.mensagem || 'Não foi possível limpar as notificações.');
+                }
+
+                window.FlowUpNotifications.clear();
+            } catch (error) {
+                console.error('Erro ao limpar notificações:', error);
+                alert('Não foi possível limpar as notificações. Tente novamente mais tarde.');
+            } finally {
+                clearBtn.disabled = false;
+            }
+        });
+    }
 });
