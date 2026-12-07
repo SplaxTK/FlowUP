@@ -64,7 +64,6 @@ $blocos = [
         </article>',
     'clima' => '
         <article class="clima_card" data-preferencia-inicio="clima" data-card-id="clima">
-            <link rel="stylesheet" href="./assets/css/clima.css">
             <div id="widget-clima" class="widget-clima">
                 Carregando clima...
             </div>
@@ -139,6 +138,6 @@ require_once __DIR__ . '/includes/header.php';
             </main>
         </div>
     </div>
-
+    <link rel="stylesheet" href="./assets/css/clima.css">
     <script src="assets/js/dashboard.js?v=<?php echo filemtime(__DIR__ . '/assets/js/dashboard.js'); ?>" defer></script>
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
