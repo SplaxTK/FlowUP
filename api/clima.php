@@ -1,17 +1,55 @@
+
 <?php
+
 header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
 
-$lat = isset($_GET['lat']) && is_numeric($_GET['lat']) ? floatval($_GET['lat']) : -26.3045;
-$lon = isset($_GET['lon']) && is_numeric($_GET['lon']) ? floatval($_GET['lon']) : -48.8487;
+// --- Coordenadas ---
+$lat = isset($_GET['lat']) && is_numeric($_GET['lat'])
+    ? floatval($_GET['lat'])
+    : -26.3045;
 
-$cacheKey  = round($lat, 2) . '_' . round($lon, 2);
-$cacheFile = sys_get_temp_dir() . "/clima_gps_{$cacheKey}_v3.json";
+$lon = isset($_GET['lon']) && is_numeric($_GET['lon'])
+    ? floatval($_GET['lon'])
+    : -48.8487;
+
+// Validação das coordenadas
+if ($lat < -90 || $lat > 90 || $lon < -180 || $lon > 180) {
+    http_response_code(400);
+    echo json_encode(['erro' => true, 'motivo' => 'Coordenadas inválidas']);
+    exit;
+}
+
+// --- Cache local ---
+$cacheKey = round($lat, 2) . '_' . round($lon, 2);
+$cacheFile = sys_get_temp_dir() . "/clima_gps_{$cacheKey}_v4.json";
+
 $cacheTime = 900; // 15 minutos
+$cacheMaxAge = 86400; // 24 horas
 
+$resposta = null;
+$dados = null;
+$veioCache = false;
+
+// Verifica cache recente
 if (file_exists($cacheFile) && (time() - filemtime($cacheFile)) < $cacheTime) {
-    $resposta = file_get_contents($cacheFile);
-} else {
-    // Adiciona daily e hourly à requisição
+    $resposta = @file_get_contents($cacheFile);
+
+    if ($resposta) {
+        $dados = json_decode($resposta, true);
+
+        if (isset($dados['current'])) {
+            $veioCache = true;
+        } else {
+            $resposta = null;
+            $dados = null;
+        }
+    }
+}
+
+// --- Busca na Open-Meteo ---
+if (!$dados) {
+
     $url = "https://api.open-meteo.com/v1/forecast?"
         . "latitude={$lat}&longitude={$lon}"
         . "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m"
@@ -22,30 +60,66 @@ if (file_exists($cacheFile) && (time() - filemtime($cacheFile)) < $cacheTime) {
 
     $contexto = stream_context_create([
         'http' => [
-            'timeout' => 5,
-            'user_agent' => 'WidgetClimaPHP/2.0'
-        ],
-        'ssl' => [
-            'verify_peer' => false,
-            'verify_peer_name' => false,
+            'timeout' => 8,
+            'user_agent' => 'WidgetClimaPHP/2.0',
+            'ignore_errors' => true
         ]
     ]);
 
     $resposta = @file_get_contents($url, false, $contexto);
 
-    if ($resposta) {
-        file_put_contents($cacheFile, $resposta);
+    if ($resposta !== false) {
+        $dados = json_decode($resposta, true);
+    }
+
+    // Verifica se a resposta é válida
+    if (isset($dados['current'])) {
+
+        // Salva cache atualizado
+        @file_put_contents($cacheFile, $resposta, LOCK_EX);
+
+        // Permite cache na CDN da Vercel por 15 minutos
+        header('Cache-Control: public, s-maxage=900, stale-while-revalidate=3600');
+
+    } else {
+
+        // --- Recuperação de cache expirado ---
+        $dados = null;
+
+        if (
+            file_exists($cacheFile) &&
+            (time() - filemtime($cacheFile)) <= $cacheMaxAge
+        ) {
+            $cacheAntigo = @file_get_contents($cacheFile);
+
+            if ($cacheAntigo) {
+                $dadosAntigos = json_decode($cacheAntigo, true);
+
+                if (isset($dadosAntigos['current'])) {
+                    $dados = $dadosAntigos;
+                    $veioCache = true;
+                }
+            }
+        }
     }
 }
 
-$dados = $resposta ? json_decode($resposta, true) : null;
-
+// --- Resposta final ---
 if (!$dados || !isset($dados['current'])) {
+    http_response_code(503);
+
+    header('Cache-Control: no-store');
+
     echo json_encode([
         'erro' => true,
-        'motivo' => error_get_last()['message'] ?? 'Falha na resposta da API'
+        'motivo' => 'Serviço meteorológico temporariamente indisponível'
     ]);
+
     exit;
+}
+
+if (!$veioCache && isset($dados['current'])) {
+    header('Cache-Control: public, s-maxage=900, stale-while-revalidate=3600');
 }
 
 // Mapeamento de códigos WMO para descrição e ícone
