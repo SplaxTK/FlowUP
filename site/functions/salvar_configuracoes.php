@@ -6,6 +6,34 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit;
 }
 
+$requisicaoAjax = strtolower($_SERVER["HTTP_X_REQUESTED_WITH"] ?? "") === "xmlhttprequest";
+
+function responderConfiguracoes(bool $sucesso, string $mensagem, array $dados = [], int $status = 200): void
+{
+    global $requisicaoAjax;
+
+    if ($requisicaoAjax) {
+        http_response_code($status);
+        header("Content-Type: application/json; charset=utf-8");
+        header("Cache-Control: no-store");
+        echo json_encode([
+            "ok" => $sucesso,
+            "mensagem" => $mensagem,
+            "dados" => $dados
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+
+    if (!$sucesso) {
+        $erro = $dados["erro"] ?? "1";
+        header("Location: ../configuracoes.php?erro=" . urlencode($erro));
+        exit;
+    }
+
+    header("Location: ../configuracoes.php?sucesso=1");
+    exit;
+}
+
 
 /*
  * Recebe os dados do formulário.
@@ -30,12 +58,7 @@ $notificacaoMimos = $notificacaoMimosValue === "1";
  */
 
 if ($usuario === "" || $email === "" || empty($_SESSION['user_id'])) {
-
-    header(
-        "Location: ../configuracoes.php?erro=1"
-    );
-
-    exit;
+    responderConfiguracoes(false, "Preencha os dados da conta.", ["erro" => "1"], 422);
 }
 
 
@@ -44,12 +67,7 @@ if ($usuario === "" || $email === "" || empty($_SESSION['user_id'])) {
  */
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-
-    header(
-        "Location: ../configuracoes.php?erro=email"
-    );
-
-    exit;
+    responderConfiguracoes(false, "Informe um endereço de e-mail válido.", ["erro" => "email"], 422);
 }
 
 if (
@@ -59,33 +77,43 @@ if (
     || !in_array($notificacaoMetasValue, ["0", "1"], true)
     || !in_array($notificacaoMimosValue, ["0", "1"], true)
 ) {
-    header("Location: ../configuracoes.php?erro=preferencias");
-    exit;
+    responderConfiguracoes(false, "Revise o idioma e o formato de data selecionados.", ["erro" => "preferencias"], 422);
 }
 
 
 require_once __DIR__ . '/../config/config.php';
-$stmt = $pdo->prepare('UPDATE usuarios SET usuario = :usuario, email = :email WHERE id = :id');
-$stmt->execute(['usuario' => $usuario, 'email' => $email, 'id' => $_SESSION['user_id']]);
+
+try {
+    $stmt = $pdo->prepare('UPDATE usuarios SET usuario = :usuario, email = :email WHERE id = :id');
+    $stmt->execute(['usuario' => $usuario, 'email' => $email, 'id' => $_SESSION['user_id']]);
+
+    } catch (Throwable $erro) {
+    error_log('Falha ao salvar configurações da conta: ' . $erro->getMessage());
+    responderConfiguracoes(false, "Não foi possível salvar as configurações.", ["erro" => "1"], 500);
+}
+
 $_SESSION['user_username'] = $usuario;
 $_SESSION['user_email'] = $email;
-$_SESSION['flowup_settings'] = [
+$_SESSION['flowup_settings'] = array_merge(is_array($_SESSION['flowup_settings'] ?? null) ? $_SESSION['flowup_settings'] : [], [
     'idioma' => $idioma,
     'formatoData' => $formatoData,
     'notificacaoTarefas' => $notificacaoTarefas,
     'notificacaoMetas' => $notificacaoMetas,
     'notificacaoMimos' => $notificacaoMimos
-];
+]);
 
 
 /*
  * Retorna para configurações.
  */
-
-header(
-    "Location: ../configuracoes.php?sucesso=1"
-);
-
-exit;
+responderConfiguracoes(true, "Configurações salvas com sucesso.", [
+    "usuario" => $usuario,
+    "email" => $email,
+    "idioma" => $idioma,
+    "formatoData" => $formatoData,
+    "notificacaoTarefas" => $notificacaoTarefas,
+    "notificacaoMetas" => $notificacaoMetas,
+    "notificacaoMimos" => $notificacaoMimos
+]);
 
 ?>
