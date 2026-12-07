@@ -183,6 +183,17 @@ body.escuro .modal-senha .form-message.error {
     color: #fca5a5;
 }
 
+body.escuro .password-input-wrap .toggle-password,
+html[data-tema="escuro"] .password-input-wrap .toggle-password {
+    color: #94a3b8;
+}
+
+body.escuro .password-input-wrap .toggle-password:hover,
+html[data-tema="escuro"] .password-input-wrap .toggle-password:hover {
+    background: color-mix(in srgb, var(--cor-principal) 18%, #1f2937);
+    color: var(--cor-principal);
+}
+
 
 /* -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
           TEMA ESCURO - PÁGINAS
@@ -239,10 +250,29 @@ body.escuro .densidade label span,
 body.escuro .fonte label span,
 html[data-tema="escuro"] .btn-cookie-reject,
 body.escuro .btn-restaurar,
-body.escuro .modal-senha .btn-secundario {
+body.escuro .modal-senha .btn-secundario,
+html[data-tema="escuro"] .btn-secundario,
+html[data-tema="escuro"] .modal-senha .btn-secundario {
     border-color: #4b5563;
     background: #374151;
     color: #f8fafc;
+}
+
+html[data-tema="escuro"] .divisor,
+body.escuro .divisor {
+    border-top-color: #374151;
+}
+
+html[data-tema="escuro"] .modal-senha .btn,
+body.escuro .modal-senha .btn {
+    border: 1px solid var(--cor-principal);
+    background: var(--cor-principal);
+    color: var(--cor-texto-botao);
+}
+
+html[data-tema="escuro"] .modal-senha .btn:hover,
+body.escuro .modal-senha .btn:hover {
+    background: var(--cor-principal-hover);
 }
 
 body.escuro .densidade input:checked + span,

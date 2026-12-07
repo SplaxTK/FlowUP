@@ -49,8 +49,13 @@
                 <form id="formConfiguracoes" action="functions/salvar_configuracoes.php" method="post" class="config-form">
                     <section class="card config-card skeleton" aria-busy="true" data-skeleton-container>
                         <div class="titulo-card"><div class="icone icone-tema"><img class="img-icon icone-claro" src="assets/img/icons/user-icon.png" alt="Ícone de perfil"><img class="img-icon icone-escuro" src="assets/img/icons/user-icon-2.png" alt="" aria-hidden="true"></div><div><h2>Minha conta</h2><p>Gerencie suas informações pessoais.</p></div></div>
-                        <div class="campo"><label for="usuario">Usuário</label><input type="text" id="usuario" name="usuario" placeholder="Digite seu usuário" required value="<?php echo htmlspecialchars($_SESSION['user_username'] ?? ''); ?>"></div>
+                        <div class="campo divisor"><label for="usuario">Usuário</label><input type="text" id="usuario" name="usuario" placeholder="Digite seu usuário" required value="<?php echo htmlspecialchars($_SESSION['user_username'] ?? ''); ?>"></div>
                         <div class="campo"><label for="email">E-mail</label><input type="email" id="email" name="email" placeholder="Digite seu e-mail" required value="<?php echo htmlspecialchars($_SESSION['user_email'] ?? ''); ?>"></div>
+                        <button type="button" class="btn-secundario" id="btnSenha"
+                                data-endpoint="functions/alterar_senha_logado.php"
+                                data-csrf="<?php echo htmlspecialchars(flowup_csrf_senha((string) ($_COOKIE['auth_token'] ?? '')), ENT_QUOTES, 'UTF-8'); ?>">
+                                Alterar senha
+                        </button>
                     </section>
 
                     <section class="card config-card skeleton" aria-busy="true" data-skeleton-container>
@@ -68,18 +73,6 @@
 
                     <button type="submit" class="btn">Salvar configurações</button>
                 </form>
-
-                <section class="card config-card skeleton" aria-busy="true" data-skeleton-container>
-                    <div class="titulo-card">
-                        <div class="icone icone-tema">
-                        <img class="img-icon icone-claro" src="assets/img/icons/lock-icon.png" alt="Ícone de segurança"><img class="img-icon icone-escuro" src="assets/img/icons/lock-icon-2.png" alt="" aria-hidden="true"></div><div><h2>Segurança</h2><p>Proteja sua conta no FlowUp.</p></div></div>
-                        <button type="button" class="btn-secundario" id="btnSenha"
-                                data-endpoint="functions/alterar_senha_logado.php"
-                                data-csrf="<?php echo htmlspecialchars(flowup_csrf_senha((string) ($_COOKIE['auth_token'] ?? '')), ENT_QUOTES, 'UTF-8'); ?>">
-                            Alterar senha
-                        </button>              
-                <button type="button" class="btn-sair" id="btnSair">Sair da conta</button></div>
-                </section>
             </main>
         </div>
     </div>
