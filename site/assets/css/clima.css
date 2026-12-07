@@ -1,6 +1,11 @@
     .widget-clima {
       font-family: system-ui, -apple-system, sans-serif;
-      background: linear-gradient(145deg, #0e1838 0%, #17284e 100%);
+      background: var(--cor-principal);
+      background: linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--cor-principal) 24%, #0e1838),
+        color-mix(in srgb, var(--cor-principal) 38%, #17284e)
+      );
       color: #fff;
       padding: 18px 28px 20px;
       width: 100%;
@@ -56,7 +61,7 @@
       white-space: nowrap;
     }
     .seletor-local > span:not(.pin):not(.seta) { flex: 0 0 auto; white-space: nowrap; }
-    .seletor-local .pin { color: #7ea0d8; }
+    .seletor-local .pin { color: var(--cor-principal); }
     .seletor-local .seta { font-size: 0.62rem; opacity: 0.85; margin-left: 2px; }
     .busca-container {
       position: relative;
@@ -97,7 +102,10 @@
       font-size: 0.9rem;
     }
     .sugestoes div:last-child { border-bottom: none; }
-    .sugestoes div:hover { background: #f0f4ff; }
+    .sugestoes div:hover {
+      background: color-mix(in srgb, var(--cor-principal) 12%, #f0f4ff);
+      color: var(--cor-principal-hover);
+    }
 
     .principal {
       display: flex;
@@ -143,13 +151,13 @@
       cursor: pointer;
     }
     .conversor-temperatura button.ativa {
-      color: #fff;
+      color: var(--cor-principal);
       font-weight: 700;
     }
     .conversor-temperatura button:focus-visible,
     .seletor-local:focus-visible,
     .aba-clima:focus-visible {
-      outline: 2px solid #62a6ff;
+      outline: 2px solid var(--cor-principal);
       outline-offset: 2px;
     }
     .resumo-direita {
@@ -178,7 +186,10 @@
       cursor: pointer;
     }
     .aba-clima:first-child { border-left: 1px solid transparent; }
-    .aba-clima.ativa { color: #62a6ff; border-bottom: 2px solid #62a6ff; }
+    .aba-clima.ativa {
+      color: var(--cor-principal);
+      border-bottom: 2px solid var(--cor-principal);
+    }
     .conteudo-aba { display: none; }
     .conteudo-aba.ativa { display: block; }
     .grafico-horas { position: relative; height: 58px; margin: 0 34px 2px; }
@@ -228,7 +239,7 @@
     }
     .seta-horario.esquerda { left: -30px; }
     .seta-horario.direita { right: -30px; }
-    .seta-horario:hover { background: #4d69a8; }
+    .seta-horario:hover { background: var(--cor-principal-hover); }
     .hora-item {
       position: relative;
       height: 58px;

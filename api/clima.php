@@ -52,6 +52,7 @@ if (!$dados || !isset($dados['current'])) {
 function infoClima($code, $isDay = true) {
     $base = './assets/img/clima/';
     $ceuLimpo = $base . ($isDay ? 'ceuLimpo-sol-icon.png' : 'ceuLimpo-lua-icon.png');
+    $predominanteLimpo = $base . 'predominanteLimpo-icon.png';
     $pancada = $base . ($isDay ? 'solChuva-icon.png' : 'luaChuva-icon.png');
     $garoaFraca = $base . 'garoa-fraca-icon.png';
     $garoa = $base . 'garoa-icon.png';
@@ -65,12 +66,13 @@ function infoClima($code, $isDay = true) {
     $granizo = $base . 'granizo-icon.png';
     $trovoada = $base . 'trovoada-icon.png';
     $nevoa = $base . 'nevoa-icon.png';
+    $parcialmenteNublado = $base . 'parcialmenteNublado-icon.png';
     $nublado = $base . 'nublado-icon.png';
 
     $mapa = [
         0  => ['Céu limpo', $ceuLimpo],
-        1  => ['Predominantemente limpo', $ceuLimpo],
-        2  => ['Parcialmente nublado', $base . 'parcialmenteNublado-icon.png'],
+        1  => ['Predominantemente limpo', $predominanteLimpo],
+        2  => ['Parcialmente nublado', $parcialmenteNublado],
         3  => ['Nublado', $nublado],
         45 => ['Neblina', $nevoa],
         48 => ['Nevoeiro', $nevoa],
