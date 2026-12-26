@@ -31,6 +31,21 @@ CREATE TABLE IF NOT EXISTS `usuarios` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
+-- 1.5 Tabelas do sitema para as anotaçoes do usuário (Vinculadas por user_id)
+-- --------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS `notas` (
+  `id_nota` INT(11) NOT NULL AUTO_INCREMENT,
+  `user_id` INT(10) UNSIGNED NOT NULL,
+  `titulo` VARCHAR(150) NOT NULL,
+  `descricao` TEXT NOT NULL,
+  `data_criacao` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id_nota`),
+  KEY `fk_notas_user` (`user_id`),
+  CONSTRAINT `fk_notas_user` FOREIGN KEY (`user_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
 -- 2. Tabelas do Sistema Geral (Vinculadas por user_id)
 -- --------------------------------------------------------
 
