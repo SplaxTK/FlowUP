@@ -31,6 +31,48 @@ CREATE TABLE IF NOT EXISTS `usuarios` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
+-- 1.5 Tabelas do sitema para as anotaçoes do usuário (Vinculadas por user_id)
+-- --------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS `notas` (
+  `id_nota` INT(11) NOT NULL AUTO_INCREMENT,
+  `user_id` INT(10) UNSIGNED NOT NULL,
+  `titulo` VARCHAR(150) NOT NULL,
+  `descricao` TEXT NOT NULL,
+  `data_criacao` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id_nota`),
+  KEY `fk_notas_user` (`user_id`),
+  CONSTRAINT `fk_notas_user` FOREIGN KEY (`user_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `mural_lembretes` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `id_nota` INT(11) NOT NULL,
+  `user_id` INT(10) UNSIGNED NOT NULL,
+  `modo` ENUM('hourly','before','fixed','none') NOT NULL,
+  `horario_em` DATETIME NULL,
+  `antecedencia_minutos` SMALLINT UNSIGNED NULL,
+  `fim_modo` ENUM('date','disabled') NULL,
+  `fim_em` DATETIME NULL,
+  `proxima_notificacao` DATETIME NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_mural_lembretes_nota` (`id_nota`),
+  KEY `idx_mural_lembretes_proxima` (`proxima_notificacao`),
+  CONSTRAINT `fk_mural_lembretes_nota` FOREIGN KEY (`id_nota`) REFERENCES `notas` (`id_nota`) ON DELETE CASCADE,
+  CONSTRAINT `fk_mural_lembretes_user` FOREIGN KEY (`user_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `mural_cores` (
+  `id_nota` INT(11) NOT NULL,
+  `user_id` INT(10) UNSIGNED NOT NULL,
+  `cor` CHAR(7) NOT NULL DEFAULT '#FFF3B0',
+  PRIMARY KEY (`id_nota`),
+  KEY `idx_mural_cores_user` (`user_id`),
+  CONSTRAINT `fk_mural_cores_nota` FOREIGN KEY (`id_nota`) REFERENCES `notas` (`id_nota`) ON DELETE CASCADE,
+  CONSTRAINT `fk_mural_cores_user` FOREIGN KEY (`user_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
 -- 2. Tabelas do Sistema Geral (Vinculadas por user_id)
 -- --------------------------------------------------------
 

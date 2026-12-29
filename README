@@ -707,6 +707,20 @@ Em seguida, acesse:
 
 Se o projeto depender de regras específicas de Apache, configurações de diretório ou serviços externos, utilize o ambiente correspondente.
 
+### Lembretes do mural
+
+As regras de aviso do mural são armazenadas em `mural_lembretes`. A tabela é criada automaticamente pela aplicação; ela também está incluída em `flowup.sql`.
+
+Para registrar avisos mesmo quando o site estiver fechado, configure o servidor para executar `scripts/processar_lembretes_mural.php` a cada minuto. Por exemplo, em servidores com cron:
+
+```cron
+* * * * * /usr/bin/php /caminho/para/FlowUp/scripts/processar_lembretes_mural.php
+```
+
+No Windows, configure uma tarefa no Agendador de Tarefas para executar `php.exe` com o caminho de `scripts\processar_lembretes_mural.php`, repetindo a cada minuto.
+
+Defina `APP_TIMEZONE` no servidor para o fuso horário usado nos horários escolhidos no mural. Sem a tarefa agendada, os avisos não serão gerados enquanto o site estiver fechado.
+
 ### Dependências externas
 
 O calendário utiliza o FullCalendar 6.1.15 na implementação identificada. Como a biblioteca é carregada por CDN, sua disponibilidade depende da conexão com a internet e do endereço configurado.

@@ -1,0 +1,665 @@
+.mural-card {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: flex-start;
+    gap: 16px;
+    box-sizing: border-box;
+    min-height: 400px;
+    margin: 0 8px;
+    padding: 24px;
+    border-radius: 4px;
+    overflow: visible;
+    isolation: isolate;
+
+    border: 9px solid transparent;
+
+    /* Cortiça */
+    background-color: #D6C8B2;
+
+    background-image:
+        radial-gradient(circle at 5px 5px, #493B2B 1.5px, #CFB993 2.5px, #796447 3.5px, transparent 4px),
+        radial-gradient(circle at calc(100% - 5px) 5px, #493B2B 1.5px, #CFB993 2.5px, #796447 3.5px, transparent 4px),
+        radial-gradient(circle at 5px calc(100% - 5px), #493B2B 1.5px, #CFB993 2.5px, #796447 3.5px, transparent 4px),
+        radial-gradient(circle at calc(100% - 5px) calc(100% - 5px), #493B2B 1.5px, #CFB993 2.5px, #796447 3.5px, transparent 4px),
+        radial-gradient(
+            circle,
+            rgba(91, 78, 61, 0.20) 1px,
+            transparent 1.5px
+        ),
+        radial-gradient(
+            ellipse,
+            rgba(255, 255, 255, 0.12),
+            transparent 70%
+        ),
+        radial-gradient(
+            circle,
+            rgba(105, 85, 62, 0.07) 0.7px,
+            transparent 1px
+        ),
+        linear-gradient(135deg, #B09A7D, #8F7557);
+
+    background-size:
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        13px 13px,
+        100% 100%,
+        7px 7px,
+        100% 100%;
+
+    background-origin:
+        border-box,
+        border-box,
+        border-box,
+        border-box,
+        padding-box,
+        padding-box,
+        padding-box,
+        border-box;
+
+    background-clip:
+        border-box,
+        border-box,
+        border-box,
+        border-box,
+        padding-box,
+        padding-box,
+        padding-box,
+        border-box;
+
+    box-shadow:
+        inset 0 0 0 2px rgba(112, 88, 58, 0.16),
+        inset 0 0 0 4px rgba(255, 255, 255, 0.16),
+        inset 0 0 12px rgba(75, 55, 35, 0.12),
+        0 14px 28px rgba(45, 35, 25, 0.20),
+        0 3px 7px rgba(0, 0, 0, 0.12);
+}
+
+.mural-card.skeleton {
+    background-image: linear-gradient(
+        90deg,
+        var(--skeleton-base) 0%,
+        var(--skeleton-base) 40%,
+        var(--skeleton-highlight) 50%,
+        var(--skeleton-base) 60%,
+        var(--skeleton-base) 100%
+    ) !important;
+    background-size: 200% 100%;
+    animation: skeleton-background-shimmer 1.4s linear infinite;
+    box-shadow: none;
+}
+
+.mural-card.skeleton::after {
+    border-color: var(--skeleton-base);
+    box-shadow: none;
+}
+
+.mural-card.skeleton::before,
+.mural-card.skeleton::after {
+    background: linear-gradient(
+        90deg,
+        var(--skeleton-base) 0%,
+        var(--skeleton-base) 40%,
+        var(--skeleton-highlight) 50%,
+        var(--skeleton-base) 60%,
+        var(--skeleton-base) 100%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-background-shimmer 1.4s linear infinite;
+}
+
+.mural-card.skeleton::before {
+    filter: none;
+}
+
+.mural-card::before {
+    content: "";
+    position: absolute;
+    top: -31px;
+    left: 50%;
+    z-index: 2;
+    width: 84px;
+    height: 32px;
+    transform: translateX(-50%);
+    background: #77634C;
+    clip-path: polygon(0 100%, 2px 100%, 50% 2px, calc(100% - 2px) 100%, 100% 100%, 50% 0);
+    filter: drop-shadow(0 1px 1px rgba(38, 28, 18, 0.45));
+    pointer-events: none;
+}
+
+.mural-card::after {
+    content: "";
+    position: absolute;
+    top: -43px;
+    left: 50%;
+    z-index: 3;
+    width: 13px;
+    height: 13px;
+    transform: translateX(-50%);
+    border: 1px solid #66513A;
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 28%, #FFF4D6 0 12%, #C6A879 24%, #776043 70%, #45382B 100%);
+    box-shadow: 0 2px 3px rgba(38, 28, 18, 0.45), 0 0 0 2px rgba(113, 91, 65, 0.18);
+    pointer-events: none;
+}
+
+@media (max-width: 640px) {
+    .mural-card {
+        min-height: 360px;
+        padding: 18px;
+        border-width: 7px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mural-card.skeleton,
+    .mural-card.skeleton::before,
+    .mural-card.skeleton::after {
+        animation: none;
+    }
+
+    .mural-note {
+        transition: none;
+    }
+}
+
+.add-note-button {
+    position: relative;
+    display: grid;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    place-items: center;
+    background: color-mix(in srgb, var(--cor-principal) 8%, white);
+    border-radius: 25%;
+    border: 1px solid color-mix(in srgb, var(--cor-principal) 28%, #dbe3ef);
+    color: var(--cor-principal-hover);
+}
+
+.mural-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 8px;
+    margin-bottom: 16px;
+}
+
+.mural-actions h1 {
+    min-width: 0;
+    margin: 0;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+}
+
+.add-note-button .add-task-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.mural-note {
+    position: relative;
+    flex: 0 1 220px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 16px;
+    border: 1px solid rgba(110, 82, 45, 0.3);
+    border-radius: 4px;
+    background: var(--mural-note-color, #fff3b0);
+    color: #43351e;
+    box-shadow: 0 5px 12px rgba(45, 35, 25, 0.18);
+    overflow-wrap: anywhere;
+    transform: rotate(var(--mural-note-rotation, 0deg));
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.mural-note::before {
+    position: absolute;
+    top: -5px;
+    left: calc(50% - 1px);
+    z-index: 1;
+    width: 2px;
+    height: 13px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #777 0%, #ddd 45%, #666 100%);
+    content: "";
+    transform: rotate(28deg);
+    transform-origin: top center;
+}
+
+.mural-note::after {
+    position: absolute;
+    top: -13px;
+    left: calc(50% - 9px);
+    z-index: 2;
+    width: 18px;
+    height: 18px;
+    border: 1px solid rgba(126, 14, 43, 0.45);
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 28%, #ffb0c1 0 10%, #ff4d73 32%, #ed174b 72%, #b90e38 100%);
+    box-shadow: 0 2px 3px rgba(60, 25, 35, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    content: "";
+}
+
+.mural-note:hover,
+.mural-note:focus-within {
+    z-index: 1;
+    transform: rotate(var(--mural-note-rotation, 0deg)) translateY(-4px);
+    box-shadow: 0 9px 16px rgba(45, 35, 25, 0.24);
+}
+
+.mural-note-actions {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    gap: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-3px);
+    transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.mural-note:hover .mural-note-actions,
+.mural-note:focus-within .mural-note-actions {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.mural-note-action {
+    display: grid;
+    width: 26px;
+    height: 26px;
+    padding: 3px;
+    place-items: center;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 150ms ease;
+}
+
+.mural-note-action:hover {
+    transform: scale(1.12);
+}
+
+.mural-note-action:focus-visible {
+    outline: 2px solid var(--cor-principal);
+    outline-offset: 2px;
+}
+
+.mural-note-action img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.mural-note-action[data-note-action="delete"] img {
+    filter: brightness(0) saturate(100%) invert(18%) sepia(91%) saturate(5800%) hue-rotate(353deg) brightness(90%) contrast(112%);
+}
+
+.mural-note-action:disabled {
+    cursor: wait;
+    opacity: 0.6;
+}
+
+.mural-note h2 {
+    margin: 0 0 8px;
+    padding-right: 56px;
+    font-size: 1rem;
+}
+
+.mural-note p {
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+.mural-note time {
+    display: block;
+    margin-top: 12px;
+    color: #756447;
+    font-size: 0.75rem;
+}
+
+.mural-note > time {
+    padding-right: 28px;
+    white-space: nowrap;
+    font-size: 0.68rem;
+}
+
+.mural-note-reminder {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(110, 82, 45, 0.2);
+    font-size: 0.75rem;
+}
+
+.mural-note-reminder time {
+    margin: 0;
+    white-space: nowrap;
+    font-size: 0.68rem;
+}
+
+.mural-note-reminder-status {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    width: 24px;
+    height: 24px;
+    place-items: center;
+    border-radius: 50%;
+}
+
+.mural-note-reminder-status img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.mural-note-reminder-status.has-reminder {
+    background: rgba(34, 197, 94, 0.14);
+    color: #16a34a;
+}
+
+.mural-note-reminder-status.has-reminder img {
+    filter: brightness(0) saturate(100%) invert(31%) sepia(80%) saturate(476%) hue-rotate(89deg) brightness(91%) contrast(91%);
+}
+
+.mural-note-reminder-status.no-reminder {
+    background: rgba(107, 114, 128, 0.14);
+    color: #6b7280;
+}
+
+.mural-note-reminder-status.no-reminder img {
+    filter: grayscale(1);
+    opacity: 0.65;
+}
+
+.mural-note-reminder-status.no-reminder::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 19px;
+    border-radius: 2px;
+    background: currentColor;
+    content: "";
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.mural-empty-message {
+    width: 100%;
+    margin: auto;
+    color: #fff;
+    text-align: center;
+    text-shadow: 0 1px 3px rgba(38, 28, 18, 0.65);
+}
+
+.mural-note-modal {
+    z-index: 1100;
+}
+
+.mural-confirm-modal {
+    z-index: 1200;
+}
+
+.mural-unsaved-modal {
+    z-index: 1300;
+}
+
+.mural-note-modal .logout-modal-card {
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+}
+
+.mural-note-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.mural-note-heading-row h2 {
+    min-width: 0;
+}
+
+.mural-note-color-picker {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.mural-note-color-trigger {
+    display: block;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    border-radius: 50%;
+    background: var(--note-color, #fff3b0);
+    box-shadow: 0 0 0 1px rgba(107, 114, 128, 0.45);
+    cursor: pointer;
+}
+
+.mural-note-color-trigger:focus-visible,
+.mural-note-color-option:focus-visible {
+    outline: 2px solid var(--cor-principal);
+    outline-offset: 3px;
+}
+
+.mural-note-color-palette {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 10px);
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(5, 28px);
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    transform: translateY(-50%);
+}
+
+.mural-note-color-palette[hidden] {
+    display: none;
+}
+
+.mural-note-color-option {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid rgba(31, 41, 55, 0.22);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.mural-note-color-option[aria-pressed="true"] {
+    outline: 2px solid var(--cor-principal);
+    outline-offset: 2px;
+}
+
+.mural-note-field {
+    display: grid;
+    gap: 7px;
+    margin-bottom: 16px;
+}
+
+.mural-reminder-options[hidden],
+.mural-note-field[hidden] {
+    display: none;
+}
+
+.mural-reminder-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 4px 0 16px;
+    color: #374151;
+    font-size: 0.9rem;
+}
+
+.mural-reminder-label {
+    font-weight: 700;
+}
+
+.mural-switch {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 26px;
+    cursor: pointer;
+}
+
+.mural-switch input {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.mural-switch-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: #9ca3af;
+    transition: background-color 160ms ease;
+}
+
+.mural-switch-track span {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    transition: transform 160ms ease;
+}
+
+.mural-switch input:checked + .mural-switch-track {
+    background: var(--cor-principal);
+}
+
+.mural-switch input:checked + .mural-switch-track span {
+    transform: translateX(20px);
+}
+
+.mural-switch input:focus-visible + .mural-switch-track {
+    outline: 2px solid var(--cor-principal);
+    outline-offset: 3px;
+}
+
+.mural-switch-status {
+    min-width: 28px;
+    color: #6b7280;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.mural-switch-status.is-on {
+    color: var(--cor-principal);
+}
+
+.mural-reminder-options {
+    display: grid;
+}
+
+.mural-note-field label {
+    color: #374151;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.mural-note-field input,
+.mural-note-field textarea,
+.mural-note-field select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: #f9fafb;
+    color: #1f2937;
+    font: inherit;
+}
+
+.mural-note-field textarea {
+    resize: vertical;
+}
+
+.mural-note-field input:focus,
+.mural-note-field textarea:focus,
+.mural-note-field select:focus {
+    outline: none;
+    border-color: var(--cor-principal);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor-principal) 18%, transparent);
+}
+
+.mural-note-error {
+    margin: 0 0 16px;
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+.mural-note-modal .logout-modal-actions {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 520px) {
+    .mural-note-modal {
+        padding: 16px;
+    }
+
+    .mural-note-modal .logout-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .mural-note-modal .logout-modal-actions button {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+body.escuro .mural-note-field label {
+    color: #e5e7eb;
+}
+
+body.escuro .mural-note-field input,
+body.escuro .mural-note-field textarea,
+body.escuro .mural-note-field select {
+    border-color: #4b5563;
+    background: #1f2937;
+    color: #f9fafb;
+}
+
+body.escuro .mural-reminder-toggle {
+    color: #e5e7eb;
+}
+
+body.escuro .mural-switch-track {
+    background: #4b5563;
+}
+
+body.escuro .mural-switch-status {
+    color: #9ca3af;
+}
+
+body.escuro .mural-switch-status.is-on {
+    color: var(--cor-principal);
+}

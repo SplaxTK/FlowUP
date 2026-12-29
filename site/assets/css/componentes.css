@@ -171,7 +171,8 @@
 }
 
 .add-task-button::before,
-.add-reward-button::before {
+.add-reward-button::before,
+.add-note-button::before {
     content: "";
     position: absolute;
     top: 50%;
@@ -185,7 +186,8 @@
 }
 
 .add-task-button:hover,
-.add-reward-button:hover {
+.add-reward-button:hover,
+.add-task-button:hover {
     border-color: color-mix(in srgb, var(--cor-principal) 48%, #cfe0ff);
     background: color-mix(in srgb, var(--cor-principal) 15%, white);
 }
