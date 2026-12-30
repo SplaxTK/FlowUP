@@ -41,6 +41,126 @@
     let leaveTrigger = null;
     let pendingLeaveNavigates = false;
     let leavingPage = false;
+    const pushToggle = document.getElementById("mural-push-toggle");
+    const pushStatus = document.getElementById("mural-push-status");
+    const pushErrorMessage = "Ainda não implementado para esse dispositivo";
+    let pushRegistration = null;
+    let pushSubscription = null;
+
+    function setPushStatus(message) {
+        if (pushStatus) pushStatus.textContent = message;
+    }
+
+    function updatePushButton() {
+        if (!pushToggle) return;
+        const enabled = Boolean(pushSubscription);
+        pushToggle.setAttribute("aria-label", enabled ? "Desativar notificações" : "Ativar notificações");
+        pushToggle.setAttribute("aria-pressed", enabled ? "true" : "false");
+        pushToggle.classList.toggle("is-enabled", enabled);
+    }
+
+    async function postPushAction(action, subscription) {
+        const response = await fetch(pushToggle.dataset.endpoint, {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRF-Token": pushToggle.dataset.csrf
+            },
+            body: JSON.stringify({
+                action: action,
+                subscription: subscription,
+                endpoint: subscription ? undefined : pushSubscription.endpoint
+            })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Não foi possível atualizar as notificações.");
+        return result;
+    }
+
+    if (pushToggle && pushStatus) {
+        if (!("Notification" in window) || !("serviceWorker" in navigator) || !("PushManager" in window)) {
+            pushToggle.disabled = true;
+            setPushStatus(pushErrorMessage);
+        } else if (!window.isSecureContext) {
+            pushToggle.disabled = true;
+            setPushStatus(pushErrorMessage);
+        } else {
+            pushToggle.disabled = true;
+            navigator.serviceWorker.register(new URL("push-worker.js", window.location.href), {
+                scope: new URL("./", window.location.href).pathname
+            }).then(async function (registration) {
+                pushRegistration = registration;
+                pushSubscription = await registration.pushManager.getSubscription();
+                updatePushButton();
+                setPushStatus(pushSubscription ? "Notificações ligadas" : "Notificações desligadas");
+                pushToggle.disabled = false;
+            }).catch(function (error) {
+                console.error("Não foi possível preparar as notificações push do FlowUp.", error);
+                setPushStatus(pushErrorMessage);
+            });
+
+            pushToggle.addEventListener("click", async function () {
+                pushToggle.disabled = true;
+                try {
+                    if (pushSubscription) {
+                        await postPushAction("unsubscribe", null);
+                        await pushSubscription.unsubscribe();
+                        pushSubscription = null;
+                        updatePushButton();
+                        setPushStatus("Notificações desligadas");
+                        return;
+                    }
+
+                    const permission = Notification.permission === "granted"
+                        ? "granted"
+                        : await Notification.requestPermission();
+                    if (permission !== "granted") {
+                        setPushStatus(pushErrorMessage);
+                        return;
+                    }
+
+                    const keyResponse = await fetch(pushToggle.dataset.endpoint + "?action=public-key", {
+                        credentials: "same-origin",
+                        cache: "no-store"
+                    });
+                    const keyResult = await keyResponse.json();
+                    if (!keyResponse.ok) throw new Error(keyResult.error || "O servidor não está pronto para notificações push.");
+
+                    if (!pushRegistration) {
+                        pushRegistration = await navigator.serviceWorker.ready;
+                    }
+                    pushSubscription = await pushRegistration.pushManager.subscribe({
+                        userVisibleOnly: true,
+                        applicationServerKey: urlBase64ToUint8Array(keyResult.publicKey)
+                    });
+
+                    try {
+                        await postPushAction("subscribe", pushSubscription.toJSON());
+                    } catch (error) {
+                        await pushSubscription.unsubscribe();
+                        pushSubscription = null;
+                        throw error;
+                    }
+
+                    updatePushButton();
+                    setPushStatus("Notificações ligadas");
+                } catch (error) {
+                    console.error("Não foi possível atualizar as notificações push do FlowUp.", error);
+                    setPushStatus(pushErrorMessage);
+                } finally {
+                    pushToggle.disabled = false;
+                }
+            });
+        }
+    }
+
+    function urlBase64ToUint8Array(value) {
+        const padding = "=".repeat((4 - value.length % 4) % 4);
+        const base64 = (value + padding).replace(/-/g, "+").replace(/_/g, "/");
+        const raw = window.atob(base64);
+        return Uint8Array.from(raw, function (character) { return character.charCodeAt(0); });
+    }
 
     function formValues() {
         return {

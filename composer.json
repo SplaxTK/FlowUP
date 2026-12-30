@@ -1,0 +1,9 @@
+{
+  "require": {
+    "minishlink/web-push": "^11.0",
+    "php-http/guzzle7-adapter": "^1.1"
+  },
+  "config": {
+    "sort-packages": true
+  }
+}

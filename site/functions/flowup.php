@@ -179,7 +179,7 @@ function flowup_notificacoes(PDO $pdo, ?int $userId): array
     }
 
     $stmt = $pdo->prepare(
-        'SELECT titulo, mensagem, dt_criacao, dt_leitura
+        'SELECT id_notificacao, titulo, mensagem, dt_criacao, dt_leitura
          FROM notificacoes
          WHERE user_id = :user_id
          ORDER BY dt_criacao DESC, id_notificacao DESC

@@ -711,7 +711,9 @@ Se o projeto depender de regras específicas de Apache, configurações de diret
 
 As regras de aviso do mural são armazenadas em `mural_lembretes`. A tabela é criada automaticamente pela aplicação; ela também está incluída em `flowup.sql`.
 
-Para registrar avisos mesmo quando o site estiver fechado, configure o servidor para executar `scripts/processar_lembretes_mural.php` a cada minuto. Por exemplo, em servidores com cron:
+No Mural, use **Ativar notificações neste dispositivo** em cada celular ou computador que deverá receber avisos. O navegador pedirá permissão; em iPhones compatíveis, adicione o site à tela inicial antes de ativar. O site precisa estar publicado em HTTPS.
+
+Os alarmes também continuam sendo salvos no histórico de notificações do FlowUp. Para processá-los mesmo com o site fechado, configure o servidor para executar `scripts/processar_lembretes_mural.php` a cada minuto. Por exemplo, em servidores com cron:
 
 ```cron
 * * * * * /usr/bin/php /caminho/para/FlowUp/scripts/processar_lembretes_mural.php
@@ -719,7 +721,13 @@ Para registrar avisos mesmo quando o site estiver fechado, configure o servidor 
 
 No Windows, configure uma tarefa no Agendador de Tarefas para executar `php.exe` com o caminho de `scripts\processar_lembretes_mural.php`, repetindo a cada minuto.
 
-Defina `APP_TIMEZONE` no servidor para o fuso horário usado nos horários escolhidos no mural. Sem a tarefa agendada, os avisos não serão gerados enquanto o site estiver fechado.
+Para agendadores HTTP, use `GET /api/cron-mural.php` com o cabeçalho `Authorization: Bearer <CRON_SECRET>`, configurando uma chamada por minuto. Defina `CRON_SECRET` como um segredo longo no ambiente do site. No plano Hobby da Vercel os cron jobs têm intervalo mínimo diário; para alarmes por minuto use um servidor/agendador compatível ou um serviço externo que aceite chamadas HTTP por minuto.
+
+Defina também `APP_TIMEZONE` no servidor para o fuso horário dos horários escolhidos no mural e configure `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` e `VAPID_SUBJECT` para envio push. As chaves VAPID devem ser geradas uma única vez e permanecer estáveis; nunca publique a chave privada. O projeto usa `minishlink/web-push` via Composer. Sem um agendador executado a cada minuto, os avisos só serão processados quando o processo rodar.
+
+Com as dependências instaladas, gere um par VAPID uma única vez com `php -r "require 'vendor/autoload.php'; var_export(\Minishlink\WebPush\VAPID::createVapidKeys());"` e cadastre os valores exibidos no ambiente do servidor.
+
+O FlowUp já é um site responsivo para computadores e celulares. No notebook/PC, os alarmes podem aparecer como notificações do navegador; também é possível instalar o site como aplicativo pelo navegador, desde que o navegador e o sistema operacional deem suporte.
 
 ### Dependências externas
 

@@ -20,6 +20,7 @@ window.FlowUpNotifications = (function () {
     let serverItems = list ? Array.from(list.querySelectorAll(".notification-item")).map(function (item) {
         const time = item.querySelector("time");
         return {
+            id: Number(item.dataset.notificationId || 0),
             title: item.querySelector("h3").textContent,
             message: item.querySelector("p").textContent,
             createdAt: time ? time.dateTime : "",
@@ -27,6 +28,9 @@ window.FlowUpNotifications = (function () {
             server: true
         };
     }) : [];
+    let lastServerNotificationId = serverItems.reduce(function (highest, item) {
+        return Math.max(highest, item.id);
+    }, 0);
     let history = [];
     let toastTimer = null;
     let activeToast = null;
@@ -135,6 +139,48 @@ window.FlowUpNotifications = (function () {
         toastTimer = window.setTimeout(dismissToast, 5000);
     }
 
+    function pollServerNotifications() {
+        const endpoint = container ? container.dataset.notificationsEndpoint : "";
+        if (!endpoint) return;
+
+        const url = new URL(endpoint, window.location.href);
+        url.searchParams.set("after", String(lastServerNotificationId));
+        fetch(url.href, { credentials: "same-origin", cache: "no-store" })
+            .then(function (response) {
+                return response.json().then(function (data) {
+                    if (!response.ok) throw new Error(data.error || "Não foi possível atualizar as notificações.");
+                    return data.items;
+                });
+            })
+            .then(function (items) {
+                if (!Array.isArray(items)) throw new Error("A resposta de notificações é inválida.");
+                let receivedNewNotifications = false;
+                items.forEach(function (item) {
+                    const id = Number(item.id);
+                    if (!Number.isInteger(id) || id <= lastServerNotificationId) return;
+                    lastServerNotificationId = id;
+                    const notification = {
+                        id: id,
+                        title: item.title,
+                        message: item.message,
+                        createdAt: item.createdAt,
+                        read: item.read === true,
+                        server: true
+                    };
+                    serverItems.unshift(notification);
+                    showToast(notification.message, "success");
+                    receivedNewNotifications = true;
+                });
+                if (receivedNewNotifications) {
+                    serverItems = serverItems.slice(0, 10);
+                    renderHistory();
+                }
+            })
+            .catch(function (error) {
+                console.error("Não foi possível atualizar as notificações do FlowUp.", error);
+            });
+    }
+
     function notify(message, options) {
         const settings = options || {};
         const type = settings.type === "error" ? "error" : "success";
@@ -192,6 +238,10 @@ window.FlowUpNotifications = (function () {
                 renderHistory();
             }
         });
+    }
+
+    if (container && container.dataset.notificationsEndpoint) {
+        window.setInterval(pollServerNotifications, 30000);
     }
 
     return Object.freeze({ notify: notify, clear: clear });

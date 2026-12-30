@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/push_notifications.php';
+
 function flowup_mural_timezone(): DateTimeZone
 {
     $timezoneName = trim((string) (getenv('APP_TIMEZONE') ?: 'America/Sao_Paulo'));
@@ -183,4 +185,93 @@ function flowup_mural_get_reminder(PDO $pdo, int $noteId, int $userId): array
     $stmt->execute(['id_nota' => $noteId, 'user_id' => $userId]);
 
     return flowup_mural_reminder_payload($stmt->fetch(PDO::FETCH_ASSOC) ?: null);
+}
+
+function flowup_mural_process_due_reminders(PDO $pdo): int
+{
+    flowup_mural_prepare_reminders_schema($pdo);
+    flowup_push_prepare_schema($pdo);
+    $timezone = flowup_mural_timezone();
+    $now = new DateTimeImmutable('now', $timezone);
+    $nowValue = $now->format('Y-m-d H:i:s');
+    $pushNotifications = [];
+
+    $pdo->beginTransaction();
+    try {
+        $due = $pdo->prepare(
+            'SELECT r.id, r.user_id, r.modo, r.proxima_notificacao, r.fim_em, n.titulo
+             FROM mural_lembretes AS r
+             INNER JOIN notas AS n ON n.id_nota = r.id_nota AND n.user_id = r.user_id
+             WHERE r.proxima_notificacao IS NOT NULL
+               AND r.proxima_notificacao <= :now
+               AND (r.modo <> \'hourly\' OR r.fim_em IS NULL OR r.fim_em >= :now_end)
+               AND (r.modo <> \'hourly\' OR r.fim_em IS NULL OR r.proxima_notificacao <= r.fim_em)
+             ORDER BY r.proxima_notificacao, r.id
+             LIMIT 100
+             FOR UPDATE'
+        );
+        $due->execute(['now' => $nowValue, 'now_end' => $nowValue]);
+        $reminders = $due->fetchAll(PDO::FETCH_ASSOC);
+        $insert = $pdo->prepare(
+            'INSERT INTO notificacoes (user_id, titulo, mensagem)
+             VALUES (:user_id, :titulo, :mensagem)'
+        );
+        $update = $pdo->prepare(
+            'UPDATE mural_lembretes
+             SET proxima_notificacao = :proxima_notificacao
+             WHERE id = :id'
+        );
+
+        foreach ($reminders as $reminder) {
+            $title = mb_substr('Lembrete: ' . $reminder['titulo'], 0, 150, 'UTF-8');
+            $message = 'Seu aviso do mural chegou.';
+            $insert->execute([
+                'user_id' => $reminder['user_id'],
+                'titulo' => $title,
+                'mensagem' => $message,
+            ]);
+            $pushNotifications[] = [
+                'user_id' => (int) $reminder['user_id'],
+                'title' => $title,
+                'message' => $message,
+            ];
+
+            $nextNotification = null;
+            if ($reminder['modo'] === 'hourly') {
+                $previous = new DateTimeImmutable($reminder['proxima_notificacao'], $timezone);
+                $hoursToAdvance = intdiv(max(0, $now->getTimestamp() - $previous->getTimestamp()), 3600) + 1;
+                $next = $previous->setTimestamp($previous->getTimestamp() + ($hoursToAdvance * 3600));
+                if ($reminder['fim_em'] === null || $next <= new DateTimeImmutable($reminder['fim_em'], $timezone)) {
+                    $nextNotification = $next->format('Y-m-d H:i:s');
+                }
+            }
+
+            $update->execute([
+                'proxima_notificacao' => $nextNotification,
+                'id' => $reminder['id'],
+            ]);
+        }
+
+        $pdo->commit();
+    } catch (Throwable $error) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $error;
+    }
+
+    foreach ($pushNotifications as $notification) {
+        try {
+            flowup_push_send_to_user(
+                $pdo,
+                $notification['user_id'],
+                $notification['title'],
+                $notification['message']
+            );
+        } catch (Throwable $error) {
+            error_log('Failed to send push for a mural reminder: ' . $error->getMessage());
+        }
+    }
+
+    return count($pushNotifications);
 }

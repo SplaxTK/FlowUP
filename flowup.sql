@@ -62,6 +62,21 @@ CREATE TABLE IF NOT EXISTS `mural_lembretes` (
   CONSTRAINT `fk_mural_lembretes_user` FOREIGN KEY (`user_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS `push_subscriptions` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` INT(10) UNSIGNED NOT NULL,
+  `endpoint_hash` CHAR(64) NOT NULL,
+  `endpoint` TEXT NOT NULL,
+  `public_key` VARCHAR(255) NOT NULL,
+  `auth_token` VARCHAR(255) NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_push_subscription_endpoint` (`endpoint_hash`),
+  KEY `idx_push_subscription_user` (`user_id`),
+  CONSTRAINT `fk_push_subscription_user` FOREIGN KEY (`user_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS `mural_cores` (
   `id_nota` INT(11) NOT NULL,
   `user_id` INT(10) UNSIGNED NOT NULL,

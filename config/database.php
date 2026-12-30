@@ -19,7 +19,7 @@ if (is_file($envPath) && is_readable($envPath)) {
     }
 }
 
-foreach (['JWT_SECRET_KEY', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'GOOGLE_REDIRECT_URI', 'APP_ENCRYPTION_KEY', 'APP_TIMEZONE'] as $name) {
+foreach (['JWT_SECRET_KEY', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'GOOGLE_REDIRECT_URI', 'APP_ENCRYPTION_KEY', 'APP_TIMEZONE', 'VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_KEY', 'VAPID_SUBJECT', 'CRON_SECRET'] as $name) {
     if (getenv($name) === false && isset($env[$name])) {
         putenv($name . '=' . $env[$name]);
     }

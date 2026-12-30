@@ -1,0 +1,18 @@
+{
+  "name": "FlowUp",
+  "short_name": "FlowUp",
+  "description": "Organize suas tarefas, notas e alarmes.",
+  "start_url": "mural.php",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fc",
+  "theme_color": "#5688ff",
+  "icons": [
+    {
+      "src": "assets/img/flowUp02.png",
+      "type": "image/png",
+      "sizes": "698x698",
+      "purpose": "any"
+    }
+  ]
+}

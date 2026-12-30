@@ -135,6 +135,20 @@ require_once __DIR__ . '/includes/header.php';
                         <?php endforeach; ?>
                     <?php endif; ?>
                 </section>
+                <div class="mural-notification-settings">
+                    <button
+                        class="mural-push-toggle"
+                        id="mural-push-toggle"
+                        type="button"
+                        aria-label="Ativar notificações"
+                        aria-pressed="false"
+                        data-endpoint="<?php echo htmlspecialchars($siteUrl . '/api/push.php', ENT_QUOTES, 'UTF-8'); ?>"
+                        data-csrf="<?php echo htmlspecialchars($muralCsrf, ENT_QUOTES, 'UTF-8'); ?>"
+                    >
+                        <img src="assets/img/icons/bell-notfi-icon.png" alt="" aria-hidden="true">
+                    </button>
+                    <p id="mural-push-status" role="status" aria-live="polite">Notificações desligadas</p>
+                </div>
             </main>
     </div>
 </div>
