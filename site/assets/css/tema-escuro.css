@@ -48,6 +48,87 @@ body.escuro .add-reward-button {
     color: var(--cor-principal);
 }
 
+body.escuro .planning-card-description,
+body.escuro .planning-empty,
+body.escuro .planning-more-tasks,
+body.escuro .planning-task-type {
+    color: #cbd5e1;
+}
+
+body.escuro .planning-today-label,
+body.escuro .planning-task-points {
+    background: #263b61;
+    color: #dbeafe;
+}
+
+body.escuro .planning-progress-track {
+    background: #374151;
+}
+
+body.escuro .planning-task-item {
+    border-color: #374151;
+    background: #263241;
+}
+
+body.escuro .dashboard-agenda-description,
+body.escuro .dashboard-agenda-message,
+body.escuro .dashboard-agenda-event-meta {
+    color: #cbd5e1;
+}
+
+body.escuro .dashboard-agenda-period {
+    background: #263b61;
+    color: #dbeafe;
+}
+
+body.escuro .dashboard-agenda-event {
+    border-color: #374151;
+    background: #263241;
+}
+
+body.escuro .dashboard-agenda-error {
+    color: #fca5a5;
+}
+
+body.escuro .status-chart-description,
+body.escuro .status-chart-message,
+body.escuro .status-chart-metric,
+body.escuro .status-chart-period-controls,
+body.escuro .status-chart-summary-item span,
+body.escuro .status-chart-range,
+body.escuro .status-chart-legend-label,
+body.escuro .status-chart-empty {
+    color: #cbd5e1;
+}
+
+body.escuro .status-chart-metric select,
+body.escuro .status-chart-period-controls button,
+body.escuro .status-chart-mode-controls button {
+    border-color: #4b5563;
+    background: #374151;
+    color: #f8fafc;
+}
+
+body.escuro .status-chart-period-controls button[aria-pressed="true"],
+body.escuro .status-chart-mode-controls button[aria-pressed="true"] {
+    border-color: var(--cor-principal);
+    background: var(--cor-principal);
+    color: var(--cor-texto-botao);
+}
+
+body.escuro .status-chart-plot {
+    border-color: #4b5563;
+    background: #1f2937;
+}
+
+body.escuro .status-chart-grid-line {
+    stroke: #374151;
+}
+
+body.escuro .status-chart-axis-label {
+    fill: #cbd5e1;
+}
+
 body.escuro .task-group-toggle:hover,
 body.escuro .add-task-button:hover,
 body.escuro .add-reward-button:hover {

@@ -116,7 +116,7 @@
                             <div><h2>Página inicial</h2><p>Escolha quais blocos deseja visualizar no painel.</p></div>
                         </div>
                         <label class="switch-item"><div><strong>Calendário</strong><span>Mostrar o calendário no painel.</span></div><input type="checkbox" name="calendario" checked><span class="switch"></span></label>
-                        <label class="switch-item"><div><strong>Lista de tarefas</strong><span>Mostrar suas tarefas recentes.</span></div><input type="checkbox" name="tarefas" checked><span class="switch"></span></label>
+                        <label class="switch-item"><div><strong>Status e pontos</strong><span>Mostrar seu gráfico de tarefas e movimentações de pontos.</span></div><input type="checkbox" name="tarefas" checked><span class="switch"></span></label>
                         <label class="switch-item"><div><strong>Resumo do dia</strong><span>Mostrar seu progresso diário.</span></div><input type="checkbox" name="resumo" checked><span class="switch"></span></label>
                         <label class="switch-item"><div><strong>Planejamento</strong><span>Mostrar o bloco de planejamento.</span></div><input type="checkbox" name="planejamento" checked><span class="switch"></span></label>
                         <label class="switch-item"><div><strong>Clima</strong><span>Mostrar o widget de clima.</span></div><input type="checkbox" name="clima" checked><span class="switch"></span></label>

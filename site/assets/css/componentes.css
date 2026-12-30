@@ -86,6 +86,456 @@
     margin-bottom: 16px;
 }
 
+.planning-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.planning-card-heading .card-title {
+    margin: 0 0 4px;
+}
+
+.planning-card-description,
+.planning-empty,
+.planning-more-tasks {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.875rem;
+}
+
+.planning-today-label,
+.planning-task-points {
+    flex: 0 0 auto;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #eef4ff;
+    color: #274060;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.planning-progress {
+    margin-bottom: 20px;
+}
+
+.planning-progress-copy {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+}
+
+.planning-progress-copy strong {
+    text-align: right;
+}
+
+.planning-progress-track {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e5e7eb;
+}
+
+.planning-progress-value {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--cor-principal);
+    transition: width 0.2s ease;
+}
+
+.planning-section-label {
+    margin: 0 0 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.planning-task-list {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.planning-task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.planning-task-main {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.planning-task-name {
+    overflow-wrap: anywhere;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.planning-task-type {
+    color: #64748b;
+    font-size: 0.75rem;
+}
+
+.planning-more-tasks {
+    margin-bottom: 12px;
+}
+
+.planning-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 14px;
+}
+
+.planning-card-link {
+    color: var(--cor-principal);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.planning-card-link:hover,
+.planning-card-link:focus-visible {
+    text-decoration: underline;
+}
+
+.dashboard-agenda-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.dashboard-agenda-heading .card-title {
+    margin: 0 0 4px;
+}
+
+.dashboard-agenda-description,
+.dashboard-agenda-message {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.875rem;
+}
+
+.dashboard-agenda-period {
+    flex: 0 0 auto;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #eef4ff;
+    color: #274060;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.dashboard-agenda-list {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dashboard-agenda-event {
+    display: grid;
+    grid-template-columns: 8px minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.dashboard-agenda-marker {
+    width: 8px;
+    height: 8px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: var(--cor-principal);
+}
+
+.dashboard-agenda-event-details {
+    display: grid;
+    min-width: 0;
+    gap: 4px;
+}
+
+.dashboard-agenda-event-title {
+    overflow-wrap: anywhere;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.dashboard-agenda-event-meta {
+    overflow-wrap: anywhere;
+    color: #64748b;
+    font-size: 0.75rem;
+}
+
+.dashboard-agenda-error {
+    color: #b91c1c;
+}
+
+.dashboard-agenda-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+}
+
+.dashboard-agenda-link {
+    color: var(--cor-principal);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.dashboard-agenda-link:hover,
+.dashboard-agenda-link:focus-visible {
+    text-decoration: underline;
+}
+
+.status-chart-heading {
+    margin-bottom: 14px;
+}
+
+.status-chart-heading .card-title {
+    margin: 0 0 4px;
+}
+
+.status-chart-description,
+.status-chart-message {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.875rem;
+}
+
+.status-chart-message {
+    margin-bottom: 14px;
+}
+
+.status-chart-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.status-chart-metric,
+.status-chart-period-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #64748b;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-chart-metric {
+    flex: 1 1 140px;
+    min-width: 0;
+}
+
+.status-chart-metric select {
+    width: 100%;
+    min-height: 34px;
+    padding: 6px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    color: #1f2937;
+    font: inherit;
+    font-size: 0.85rem;
+}
+
+.status-chart-period-controls > div {
+    display: flex;
+    gap: 4px;
+}
+
+.status-chart-period-controls button {
+    min-height: 34px;
+    padding: 6px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    color: #374151;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.status-chart-period-controls button[aria-pressed="true"] {
+    border-color: var(--cor-principal);
+    background: var(--cor-principal);
+    color: var(--cor-texto-botao);
+}
+
+.status-chart-mode-controls {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    margin-bottom: -1px;
+}
+
+.status-chart-mode-controls > div {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.status-chart-mode-controls button {
+    position: relative;
+    min-height: 34px;
+    padding: 6px 10px;
+    border: 1px solid #d1d5db;
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+    background: #fff;
+    color: #374151;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.status-chart-mode-controls button[aria-pressed="true"] {
+    border-color: var(--cor-principal);
+    background: var(--cor-principal);
+    color: var(--cor-texto-botao);
+}
+
+.status-chart-metric select:focus-visible,
+.status-chart-period-controls button:focus-visible,
+.status-chart-mode-controls button:focus-visible {
+    outline: 2px solid var(--cor-principal);
+    outline-offset: 2px;
+}
+
+.status-chart-summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-bottom: 8px;
+}
+
+.status-chart-summary-item {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 7px;
+}
+
+.status-chart-summary-item strong {
+    font-size: 1.15rem;
+}
+
+.status-chart-summary-item span,
+.status-chart-range {
+    color: #64748b;
+    font-size: 0.78rem;
+}
+
+.status-chart-range {
+    margin: 0 0 8px;
+}
+
+.status-chart-plot {
+    display: flex;
+    min-width: 0;
+    min-height: 230px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 5px;
+    border: 1px solid #d1d5db;
+    border-radius: 18px;
+    background: #fff;
+}
+
+.status-chart-svg {
+    display: block;
+    width: 100%;
+    height: 220px;
+    overflow: visible;
+}
+
+.status-chart-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 10px 4px 0;
+}
+
+.status-chart-legend-item {
+    display: inline-grid;
+    grid-template-columns: 9px auto auto;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+}
+
+.status-chart-legend-marker {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.status-chart-legend-label {
+    color: #64748b;
+}
+
+.status-chart-grid-line {
+    stroke: #e5e7eb;
+    stroke-width: 1;
+}
+
+.status-chart-axis-label {
+    fill: #64748b;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.status-chart-empty {
+    margin: 8px 0 0;
+    color: #64748b;
+    font-size: 0.8rem;
+}
+
+.status-chart-link {
+    color: var(--cor-principal);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.status-chart-link:hover,
+.status-chart-link:focus-visible {
+    text-decoration: underline;
+}
+
 @media (max-width: 900px) {
     .stat-box {
         text-align: center;
